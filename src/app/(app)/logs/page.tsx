@@ -3,9 +3,9 @@ import { LogList } from "@/components/log-list";
 import { PageHeader } from "@/components/page-header";
 import { RangeFilter } from "@/components/range-filter";
 import { requireUser } from "@/lib/auth";
-import { getJobs } from "@/lib/data";
+import { getJobs, getRange } from "@/lib/data";
 import { jobColors } from "@/lib/job-colors";
-import { parseJob, parsePage, parseRange } from "@/lib/params";
+import { parseJob, parsePage } from "@/lib/params";
 import type { SearchParams } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Log chấm công" };
@@ -13,9 +13,8 @@ export const metadata: Metadata = { title: "Log chấm công" };
 export default async function LogsPage({ searchParams }: { searchParams: SearchParams }) {
   const { id } = await requireUser();
   const params = await searchParams;
-  const range = parseRange(params);
   const jobId = parseJob(params);
-  const jobs = await getJobs(id);
+  const [jobs, range] = await Promise.all([getJobs(id), getRange(params, id, jobId)]);
   return (
     <>
       <PageHeader title="Log chấm công" />

@@ -1,10 +1,10 @@
 import "server-only";
 import { createClient } from "./supabase";
-import { addDays, startOfDay, startOfMonth, today } from "./format";
-import type { DayTotal, EntryWithJob, Job, JobTotal, Profile, UserTotal } from "./types";
+import { addDays, dayOf, startOfDay, startOfMonth, today } from "./format";
+import { isAllTime, parseRange } from "./params";
+import type { DayTotal, EntryWithJob, Job, JobTotal, Profile, Range, UserTotal } from "./types";
 
 export const PAGE_SIZE = 20;
-type Range = { from: string; to: string };
 
 function unwrap<T>({ data, error }: { data: unknown; error: { message: string } | null }): T {
   if (error) throw new Error(error.message);
@@ -35,6 +35,21 @@ export async function getRecentEntries(userId: string, limit: number): Promise<E
       .order("check_in", { ascending: false })
       .limit(limit),
   );
+}
+
+/**
+ * Khoảng ngày theo URL. "Từ trước đến nay" bắt đầu ở ngày của lượt chấm công đầu tiên,
+ * tính riêng cho công việc nếu đang lọc theo công việc. userId null = tất cả mọi người.
+ */
+export async function getRange(params: Parameters<typeof parseRange>[0], userId: string | null, jobId: string | null) {
+  if (!isAllTime(params)) return parseRange(params);
+  const supabase = await createClient();
+  let query = supabase.from("time_entries").select("check_in").order("check_in").limit(1);
+  if (userId) query = query.eq("user_id", userId);
+  if (jobId) query = query.eq("job_id", jobId);
+  const [first] = unwrap<{ check_in: string }[]>(await query);
+  const to = today();
+  return { from: first ? dayOf(first.check_in) : to, to, all: true };
 }
 
 export async function getEntries(userId: string, range: Range, jobId: string | null, page: number) {
@@ -84,9 +99,16 @@ export async function getJobTotals(range: Range, userId: string | null): Promise
 
 export async function getDayTotals(range: Range, userId: string | null, jobId: string | null): Promise<DayTotal[]> {
   const supabase = await createClient();
-  return unwrap(
-    await supabase.rpc("report_daily", { p_from: range.from, p_to: range.to, p_user: userId, p_job: jobId }),
+  // Supabase trả tối đa 1000 dòng mỗi lần, nên khoảng dài được chia thành nhiều đoạn.
+  const parts: Range[] = [];
+  for (let from = range.from; from <= range.to; from = addDays(from, 900)) {
+    const end = addDays(from, 899);
+    parts.push({ from, to: end < range.to ? end : range.to });
+  }
+  const results = await Promise.all(
+    parts.map(({ from, to }) => supabase.rpc("report_daily", { p_from: from, p_to: to, p_user: userId, p_job: jobId })),
   );
+  return results.flatMap((result) => unwrap<DayTotal[]>(result));
 }
 
 export async function getUserTotals(range: Range): Promise<UserTotal[]> {

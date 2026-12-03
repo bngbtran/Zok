@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { getEntries } from "@/lib/data";
+import { rangeQuery } from "@/lib/params";
+import type { Range } from "@/lib/types";
 import { LogEntries } from "./log-entries";
 
 type Props = {
   path: string;
   userId: string;
-  range: { from: string; to: string };
+  range: Range;
   jobId: string | null;
   page: number;
   colors: Record<string, string>;
@@ -14,7 +16,7 @@ type Props = {
 export async function LogList({ path, userId, range, jobId, page: requested, colors }: Props) {
   const { entries, count, page, pageCount } = await getEntries(userId, range, jobId, requested);
   const href = (n: number) =>
-    `${path}?${new URLSearchParams({ ...range, ...(jobId ? { job: jobId } : {}), page: String(n) })}`;
+    `${path}?${new URLSearchParams({ ...rangeQuery(range), ...(jobId ? { job: jobId } : {}), page: String(n) })}`;
   return (
     <section className="card space-y-5">
       <h2>{count} lượt chấm công</h2>

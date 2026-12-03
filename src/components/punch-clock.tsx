@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useRouter } from "next/navigation";
+import { startTransition, useActionState, useState } from "react";
 import { checkIn, checkOut } from "@/app/actions";
 import { dayOf, formatDate, formatMinutes } from "@/lib/format";
-import type { EntryWithJob, FormState } from "@/lib/types";
+import type { EntryWithJob, FormState, Range } from "@/lib/types";
 import { useNow } from "@/lib/use-now";
 import { FormMessage } from "./form-message";
 
@@ -14,12 +15,11 @@ const PANEL =
 const BUTTON =
   "inline-flex h-16 w-full max-w-sm items-center justify-center rounded-2xl px-8 text-lg font-bold transition-opacity hover:opacity-90 disabled:opacity-60";
 
-type Range = { from: string; to: string };
 type Props = {
   open: EntryWithJob | null;
   jobs: { id: string; name: string }[];
-  /** Việc chọn sẵn, thường là việc làm gần nhất. */
-  defaultJob?: string;
+  /** Việc chọn sẵn: theo URL, không có thì là việc làm gần nhất. */
+  defaultJob: string | null;
   range: Range;
   /** Số phút của các lượt đã xong trong khoảng ngày, theo từng công việc. */
   minutes: Record<string, number>;
@@ -27,6 +27,7 @@ type Props = {
 };
 
 export function PunchClock({ open, jobs, defaultJob, range, minutes, serverNow }: Props) {
+  const router = useRouter();
   const [picked, setPicked] = useState<string | null>(null);
   const [state, action, pending] = useActionState(
     (prev: FormState, form: FormData) => (form.has("job_id") ? checkIn(prev, form) : checkOut()),
@@ -35,7 +36,8 @@ export function PunchClock({ open, jobs, defaultJob, range, minutes, serverNow }
 
   if (open) {
     return (
-      <form action={action} className={`${PANEL} bg-la text-white`}>
+      // key khác nhau để hai form không dùng chung phần tử: React reset form ra xong sẽ làm ô chọn bên dưới nhảy việc.
+      <form key="out" action={action} className={`${PANEL} bg-la text-white`}>
         <p className="max-w-full text-2xl font-bold tracking-tight break-words">{open.jobs.name}</p>
         <Running key={open.id} open={open} range={range} done={minutes[open.job_id] ?? 0} serverNow={serverNow} />
         <button className={`${BUTTON} bg-nang text-dem focus-visible:outline-white`} disabled={pending}>
@@ -58,18 +60,33 @@ export function PunchClock({ open, jobs, defaultJob, range, minutes, serverNow }
     );
   }
 
-  const initial = defaultJob ?? jobs[0].id;
+  const selected = jobs.some((job) => job.id === picked) ? picked! : (defaultJob ?? jobs[0].id);
+  // Đưa công việc lên URL để "Từ trước đến nay" lấy đúng ngày đầu tiên của công việc đó.
+  const pick = (id: string) => {
+    setPicked(id);
+    const query = new URLSearchParams(window.location.search);
+    query.set("job", id);
+    router.replace(`/?${query}`, { scroll: false });
+  };
   return (
-    // React đưa ô chọn về mặc định sau khi gửi form, nên bỏ luôn lựa chọn đang nhớ.
-    <form action={action} onReset={() => setPicked(null)} className={`${PANEL} bg-bacha text-dem`}>
-      <Total label={rangeLabel(range)} minutes={minutes[picked ?? initial] ?? 0} />
+    // Dùng onSubmit vì với action={}, React đưa ô chọn về mặc định sau khi gửi form.
+    <form
+      key="in"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        startTransition(() => action(form));
+      }}
+      className={`${PANEL} bg-bacha text-dem`}
+    >
+      <Total label={rangeLabel(range)} minutes={minutes[selected] ?? 0} />
       <div className="w-full max-w-sm space-y-4">
         <select
           name="job_id"
           aria-label="Công việc"
           className="input h-14 text-left text-base leading-[3.375rem] font-bold"
-          defaultValue={picked ?? initial}
-          onChange={(event) => setPicked(event.target.value)}
+          value={selected}
+          onChange={(event) => pick(event.target.value)}
         >
           {jobs.map((job) => (
             <option key={job.id} value={job.id}>

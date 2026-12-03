@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { chartUnit } from "@/lib/chart-data";
 import { DailyChart } from "@/components/daily-chart";
 import { PageHeader } from "@/components/page-header";
 import { RangeFilter } from "@/components/range-filter";
 import { Stats } from "@/components/stats";
 import { requireAdmin } from "@/lib/auth";
-import { getDayTotals, getUserTotals, sumMinutes } from "@/lib/data";
+import { getDayTotals, getRange, getUserTotals, sumMinutes } from "@/lib/data";
 import { formatMinutes } from "@/lib/format";
-import { parseRange } from "@/lib/params";
+import { rangeQuery } from "@/lib/params";
 import type { SearchParams } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Tổng quan" };
 
 export default async function AdminPage({ searchParams }: { searchParams: SearchParams }) {
   await requireAdmin();
-  const range = parseRange(await searchParams);
+  const range = await getRange(await searchParams, null, null);
   const [users, days] = await Promise.all([getUserTotals(range), getDayTotals(range, null, null)]);
   return (
     <>
@@ -28,7 +29,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Search
         ]}
       />
       <section className="card space-y-5">
-        <h2>Thời gian của mọi người theo ngày</h2>
+        <h2>Thời gian của mọi người theo {chartUnit(days)}</h2>
         <DailyChart data={days} />
       </section>
       <section className="card space-y-5">
@@ -48,7 +49,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Search
               {users.map((user) => (
                 <tr key={user.user_id}>
                   <td>
-                    <Link href={`/admin/users/${user.user_id}?${new URLSearchParams(range)}`} className="link">
+                    <Link href={`/admin/users/${user.user_id}?${new URLSearchParams(rangeQuery(range))}`} className="link">
                       {user.full_name || "(chưa đặt tên)"}
                     </Link>
                     {user.role === "admin" && <span className="badge ml-2">Quản trị viên</span>}

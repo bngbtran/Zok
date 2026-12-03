@@ -36,5 +36,8 @@ export type UserTotal = {
   working_on: string | null;
 };
 
+/** all: từ lượt chấm công đầu tiên đến hôm nay. */
+export type Range = { from: string; to: string; all?: boolean };
+
 export type FormState = { error?: string; ok?: string; email?: string; fullName?: string };
 export type SearchParams = Promise<Record<string, string | string[] | undefined>>;

@@ -1,11 +1,13 @@
 "use client";
 
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { byMonth, chartUnit } from "@/lib/chart-data";
 import { formatMinutes } from "@/lib/format";
 import type { DayTotal } from "@/lib/types";
 
-const shortDay = (day: string) => `${day.slice(8)}/${day.slice(5, 7)}`;
-const fullDay = (day: string) => `${shortDay(day)}/${day.slice(0, 4)}`;
+// Nhận cả ngày "YYYY-MM-DD" và tháng "YYYY-MM".
+const fullDay = (day: string) => day.split("-").reverse().join("/");
+const shortDay = (day: string) => (day.length > 7 ? fullDay(day).slice(0, 5) : fullDay(day));
 
 const STEPS = [5, 10, 15, 30, 60, 120, 180, 240, 360, 480, 720];
 
@@ -16,7 +18,8 @@ function axisTicks(max: number) {
   return Array.from({ length: count + 1 }, (_, i) => i * step);
 }
 
-export function DailyChart({ data, color = "var(--chart)" }: { data: DayTotal[]; color?: string }) {
+export function DailyChart({ data: days, color = "var(--chart)" }: { data: DayTotal[]; color?: string }) {
+  const data = chartUnit(days) === "tháng" ? byMonth(days) : days;
   const ticks = axisTicks(Math.max(...data.map((d) => d.total_minutes)));
   const inHours = ticks[1] >= 60;
   const tick = { fill: "var(--muted)", fontSize: 12, fontWeight: 600 };

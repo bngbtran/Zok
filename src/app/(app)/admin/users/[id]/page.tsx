@@ -9,9 +9,9 @@ import { RangeFilter } from "@/components/range-filter";
 import { Report } from "@/components/report";
 import { DeleteUserForm, UserRoleForm } from "@/components/user-forms";
 import { requireAdmin } from "@/lib/auth";
-import { getJobs, getMonthMinutes } from "@/lib/data";
+import { getJobs, getMonthMinutes, getRange } from "@/lib/data";
 import { jobColors } from "@/lib/job-colors";
-import { isUuid, parseJob, parsePage, parseRange } from "@/lib/params";
+import { isUuid, parseJob, parsePage } from "@/lib/params";
 import { createClient } from "@/lib/supabase";
 import type { Profile, SearchParams } from "@/lib/types";
 
@@ -29,10 +29,9 @@ export default async function AdminUserPage({ params, searchParams }: Props) {
   if (!user) notFound();
 
   const query = await searchParams;
-  const range = parseRange(query);
   const jobId = parseJob(query);
   const path = `/admin/users/${id}`;
-  const [jobs, minutes] = await Promise.all([getJobs(id), getMonthMinutes(id)]);
+  const [jobs, minutes, range] = await Promise.all([getJobs(id), getMonthMinutes(id), getRange(query, id, jobId)]);
   const colors = jobColors(jobs);
   return (
     <>

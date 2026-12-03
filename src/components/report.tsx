@@ -1,4 +1,5 @@
 import { getDayTotals, getJobTotals, sumMinutes } from "@/lib/data";
+import { chartUnit } from "@/lib/chart-data";
 import { formatMinutes } from "@/lib/format";
 import { DailyChart } from "./daily-chart";
 import { JobBreakdown } from "./job-breakdown";
@@ -34,7 +35,7 @@ export async function Report({ range, userId, jobId, colors }: Props) {
       />
       <div className="grid gap-4 lg:grid-cols-3">
         <section className="card space-y-5 lg:col-span-2">
-          <h2>Thời gian theo ngày</h2>
+          <h2>Thời gian theo {chartUnit(days)}</h2>
           <DailyChart data={days} color={jobId ? colors[jobId] : undefined} />
         </section>
         <section className="card space-y-5">
