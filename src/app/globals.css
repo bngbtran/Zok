@@ -1,119 +1,158 @@
 @import "tailwindcss";
 
-/* Bộ nhận diện Zok: mận, cốm, hồng, khói. Xem trang /brand. */
+/* Bộ nhận diện Zok: lam, trời, sen, mực. Xem trang /brand. */
 :root {
   color-scheme: light dark;
-  --page: #f7f4f8;
+  --page: #e9effc;
   --surface: #ffffff;
-  --ink: #2a1028;
-  --muted: #6f5f6d;
-  --line: #e8e0e8;
-  --axis: #c4b5c2;
-  --accent: #3b1437;
-  --on-accent: #ffffff;
-  --accent-soft: #f0e6ef;
-  --link: #7a2b6c;
-  --series: #8e3b80;
-  --danger: #b3261e;
-  --good: #3f6212;
+  --tint: #f2f5fe;
+  --ink: #0d1238;
+  --muted: #555c7f;
+  --line: #e1e7f6;
+  --axis: #bac4df;
+  --accent: #2f4bf0;
+  --accent-soft: #dfe7ff;
+  --link: #2f4bf0;
+  --danger: #c4183c;
+  --good: #0a7562;
+  /* Màu công việc, theo thứ tự tạo. Thứ tự đã kiểm tra cho người mù màu, đừng đổi chỗ. */
+  --job-1: #2f4bf0;
+  --job-2: #f0559b;
+  --job-3: #e89b0c;
+  --job-4: #0f9f8f;
+  --job-5: #e8562a;
+  --job-6: #1b93d6;
+  --job-7: #3c9a2e;
+  --job-8: #8a4fe0;
+  --job-other: #8089a8;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --page: #140b13;
-    --surface: #1f131d;
-    --ink: #f5edf4;
-    --muted: #b5a3b2;
-    --line: #382836;
-    --axis: #5c4657;
-    --accent: #c8dc6c;
-    --on-accent: #3b1437;
-    --accent-soft: #3a2236;
-    --link: #d3e582;
-    --series: #b9cf57;
-    --danger: #ff8a7a;
-    --good: #b9cf57;
+    --page: #090c1b;
+    --surface: #151a33;
+    --tint: #1d2342;
+    --ink: #eef1ff;
+    --muted: #a5adce;
+    --line: #2a3157;
+    --axis: #4a5488;
+    --accent: #4460ff;
+    --accent-soft: #27306a;
+    --link: #a6b6ff;
+    --danger: #ff8fa3;
+    --good: #5fd6c0;
+    --job-1: #5a78ff;
+    --job-2: #e0558f;
+    --job-3: #c98a12;
+    --job-4: #17a091;
+    --job-5: #e0623a;
+    --job-6: #2b94d0;
+    --job-7: #4a9c3c;
+    --job-8: #9a6af0;
+    --job-other: #7d86a8;
   }
 }
 
 @theme inline {
   --color-page: var(--page);
   --color-surface: var(--surface);
+  --color-tint: var(--tint);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-axis: var(--axis);
   --color-accent: var(--accent);
-  --color-on-accent: var(--on-accent);
   --color-accent-soft: var(--accent-soft);
   --color-link: var(--link);
-  --color-series: var(--series);
   --color-danger: var(--danger);
   --color-good: var(--good);
-  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-be-vietnam), system-ui, sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
 }
 
 /* Màu thương hiệu: giữ nguyên ở cả nền sáng và nền tối. */
 @theme {
-  --color-man: #3b1437;
-  --color-man-soft: #d9c3d5;
-  --color-com: #c8dc6c;
-  --color-hong: #f0562b;
-  --color-hong-soft: #ffb39e;
-  --color-khoi: #f7f4f8;
+  --color-lam: #2f4bf0;
+  --color-troi: #cfdffe;
+  --color-sen: #ff9ecb;
+  --color-muc: #0d1238;
 }
 
 @layer base {
   body {
-    @apply bg-page font-sans text-ink;
+    @apply bg-page font-sans font-medium text-ink;
   }
   h1 {
-    @apply font-display text-3xl font-semibold tracking-tight text-balance;
+    @apply text-3xl font-extrabold tracking-tight text-balance;
   }
   h2 {
-    @apply font-display text-lg font-semibold tracking-tight text-balance;
-  }
-  label > span {
-    display: block;
+    @apply text-lg font-extrabold tracking-tight text-balance;
   }
   button:not(:disabled) {
     cursor: pointer;
   }
   ::selection {
-    background: #c8dc6c;
-    color: #3b1437;
+    background: #ff9ecb;
+    color: #0d1238;
   }
   :focus-visible {
-    outline: 2px solid var(--series);
+    outline: 2px solid var(--link);
     outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(9 12 27 / 0.55);
   }
 }
 
 @layer components {
   .card {
-    @apply rounded-2xl border border-line bg-surface p-5 sm:p-6;
+    @apply min-w-0 rounded-3xl bg-surface p-5 sm:p-6;
+  }
+  .field {
+    @apply block space-y-1.5 text-sm font-semibold;
+  }
+  .field > span {
+    display: block;
   }
   .input {
-    @apply w-full rounded-lg border border-axis bg-surface px-3 py-2 text-base text-ink transition-colors hover:border-muted sm:text-sm;
+    @apply h-11 w-full rounded-xl border border-axis bg-surface px-3.5 text-base font-medium text-ink transition-colors hover:border-muted sm:text-sm;
+  }
+  textarea.input {
+    @apply h-auto py-2.5;
+  }
+  .btn,
+  .btn-primary,
+  .btn-danger {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold whitespace-nowrap transition-colors disabled:opacity-60;
   }
   .btn {
-    @apply inline-flex items-center justify-center rounded-lg border border-axis bg-surface px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors hover:border-muted hover:bg-accent-soft disabled:opacity-60;
+    @apply bg-tint text-ink hover:bg-accent-soft;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold whitespace-nowrap text-on-accent transition-opacity hover:opacity-90 disabled:opacity-60;
+    @apply bg-accent text-white hover:bg-accent/85;
+  }
+  .btn-danger {
+    @apply bg-[#c4183c] text-white hover:bg-[#a81232];
+  }
+  .btn-icon {
+    @apply inline-flex size-10 shrink-0 items-center justify-center rounded-xl text-muted transition-colors hover:bg-accent-soft hover:text-ink disabled:opacity-60;
   }
   .link {
-    @apply font-medium text-link underline decoration-1 underline-offset-4 hover:decoration-2;
+    @apply font-bold text-link underline-offset-4 hover:underline;
+  }
+  .badge {
+    @apply inline-flex rounded-lg bg-tint px-2 py-1 text-xs font-bold whitespace-nowrap text-muted;
+  }
+  .badge-on {
+    @apply bg-accent-soft text-link;
   }
   .table {
     @apply w-full text-left text-sm;
   }
   .table th {
-    @apply border-b border-line px-3 py-2 font-medium whitespace-nowrap text-muted;
+    @apply px-3 pb-3 font-semibold whitespace-nowrap text-muted;
   }
   .table td {
-    @apply border-b border-line px-3 py-3 align-top;
+    @apply border-t border-line px-3 py-3.5 align-middle;
   }
   .table :is(th, td):first-child {
     @apply pl-0;
@@ -122,7 +161,7 @@
     @apply pr-0;
   }
   .table tbody tr:last-child td {
-    @apply border-b-0 pb-0;
+    @apply pb-0;
   }
   .table .num {
     @apply text-right whitespace-nowrap tabular-nums;

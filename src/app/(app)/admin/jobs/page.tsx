@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHeader } from "@/components/page-header";
 import { requireAdmin } from "@/lib/auth";
 import { getAllJobs } from "@/lib/data";
 import { formatDate } from "@/lib/format";
@@ -11,7 +12,7 @@ export default async function AdminJobsPage() {
   const jobs = await getAllJobs();
   return (
     <>
-      <h1>Tất cả công việc</h1>
+      <PageHeader title="Tất cả công việc" />
       <section className="card overflow-x-auto">
         {jobs.length === 0 ? (
           <p className="text-sm text-muted">Chưa có công việc nào.</p>
@@ -29,7 +30,7 @@ export default async function AdminJobsPage() {
               {jobs.map((job) => (
                 <tr key={job.id}>
                   <td className="min-w-40 break-words">
-                    <p className="font-medium">{job.name}</p>
+                    <p className="font-bold">{job.name}</p>
                     {job.description && <p className="whitespace-pre-line text-muted">{job.description}</p>}
                   </td>
                   <td>
@@ -37,7 +38,11 @@ export default async function AdminJobsPage() {
                       {job.profiles.full_name || job.profiles.email}
                     </Link>
                   </td>
-                  <td className="whitespace-nowrap">{job.archived_at ? "Đã lưu trữ" : "Hoạt động"}</td>
+                  <td>
+                    <span className={`badge ${job.archived_at ? "" : "badge-on"}`}>
+                      {job.archived_at ? "Đã lưu trữ" : "Hoạt động"}
+                    </span>
+                  </td>
                   <td className="whitespace-nowrap tabular-nums">{formatDate(job.created_at)}</td>
                 </tr>
               ))}

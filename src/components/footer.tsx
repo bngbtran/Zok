@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { Logo } from "./logo";
 
 export function Footer() {
   return (
-    <footer className="mx-auto mt-auto flex w-full max-w-5xl flex-wrap justify-between gap-x-6 gap-y-2 px-4 py-8 text-sm text-muted">
-      <p>Zok, chấm công theo giờ</p>
+    <footer className="mx-auto mt-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-4 px-4 pt-20 pb-10 text-sm font-semibold text-muted">
+      <Logo className="text-xl text-ink" />
       <nav className="flex gap-5" aria-label="Về Zok">
         <Link href="/about" className="hover:text-ink">
           Về chúng tôi

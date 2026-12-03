@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Avatar } from "@/components/avatar";
+import { PageHeader } from "@/components/page-header";
 import { PasswordForm, ProfileForm } from "@/components/profile-form";
 import { requireProfile } from "@/lib/auth";
 import { formatDate } from "@/lib/format";
@@ -7,29 +9,30 @@ export const metadata: Metadata = { title: "Hồ sơ" };
 
 export default async function ProfilePage() {
   const profile = await requireProfile();
-  const rows = [
-    ["Email", profile.email],
-    ["Vai trò", profile.role === "admin" ? "Quản trị viên" : "Người dùng"],
-    ["Ngày tham gia", formatDate(profile.created_at)],
-  ];
+  const name = profile.full_name || profile.email;
   return (
     <>
-      <h1>Hồ sơ</h1>
-      <section className="card max-w-md space-y-5">
-        <dl className="space-y-3 text-sm">
-          {rows.map(([label, value]) => (
-            <div key={label}>
-              <dt className="text-muted">{label}</dt>
-              <dd className="font-medium break-words">{value}</dd>
-            </div>
-          ))}
-        </dl>
-        <ProfileForm fullName={profile.full_name} />
+      <PageHeader title="Hồ sơ" />
+      <section className="flex flex-wrap items-center gap-5 rounded-3xl bg-troi p-6 text-muc sm:p-8">
+        <Avatar name={name} className="size-20 text-4xl" />
+        <div className="min-w-0 space-y-1">
+          <h2 className="text-2xl break-words">{name}</h2>
+          <p className="font-medium break-words">{profile.email}</p>
+          <p className="text-sm font-medium">
+            {profile.role === "admin" ? "Quản trị viên" : "Người dùng"}, tham gia ngày {formatDate(profile.created_at)}
+          </p>
+        </div>
       </section>
-      <section className="card max-w-md space-y-4">
-        <h2>Đổi mật khẩu</h2>
-        <PasswordForm />
-      </section>
+      <div className="grid items-start gap-4 lg:grid-cols-2">
+        <section className="card space-y-5">
+          <h2>Thông tin cá nhân</h2>
+          <ProfileForm fullName={profile.full_name} />
+        </section>
+        <section className="card space-y-5">
+          <h2>Đổi mật khẩu</h2>
+          <PasswordForm />
+        </section>
+      </div>
     </>
   );
 }

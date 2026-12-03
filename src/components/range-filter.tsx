@@ -16,13 +16,17 @@ export function RangeFilter({ path, range, jobs, jobId }: Props) {
     ["Tháng này", startOfMonth(now)],
   ];
   return (
-    <div className="flex flex-wrap items-end gap-3">
+    <div className="card flex flex-wrap items-end justify-between gap-4 sm:py-5">
       {/* key: để ô nhập cập nhật theo URL khi bấm các nút chọn nhanh */}
-      <form key={`${range.from}${range.to}${jobId}`} action={path} className="flex flex-wrap items-end gap-3">
+      <form
+        key={`${range.from}${range.to}${jobId}`}
+        action={path}
+        className="grid w-full grid-cols-2 items-end gap-3 sm:flex sm:w-auto sm:flex-wrap"
+      >
         {jobs && (
-          <label className="space-y-1 text-sm">
-            <span className="block text-muted">Công việc</span>
-            <select className="input max-w-56" name="job" defaultValue={jobId ?? ""}>
+          <label className="field max-sm:col-span-2">
+            <span className="text-muted">Công việc</span>
+            <select className="input sm:w-48" name="job" defaultValue={jobId ?? ""}>
               <option value="">Tất cả</option>
               {jobs.map((job) => (
                 <option key={job.id} value={job.id}>
@@ -32,17 +36,17 @@ export function RangeFilter({ path, range, jobs, jobId }: Props) {
             </select>
           </label>
         )}
-        <label className="space-y-1 text-sm">
-          <span className="block text-muted">Từ ngày</span>
-          <input className="input" type="date" name="from" defaultValue={range.from} required />
+        <label className="field min-w-0">
+          <span className="text-muted">Từ ngày</span>
+          <input className="input max-sm:px-2.5" type="date" name="from" defaultValue={range.from} required />
         </label>
-        <label className="space-y-1 text-sm">
-          <span className="block text-muted">Đến ngày</span>
-          <input className="input" type="date" name="to" defaultValue={range.to} required />
+        <label className="field min-w-0">
+          <span className="text-muted">Đến ngày</span>
+          <input className="input max-sm:px-2.5" type="date" name="to" defaultValue={range.to} required />
         </label>
-        <button className="btn">Lọc</button>
+        <button className="btn max-sm:col-span-2">Lọc</button>
       </form>
-      <div className="flex gap-2">
+      <div className="flex rounded-xl bg-tint p-1 max-sm:w-full">
         {presets.map(([label, from]) => {
           const active = range.from === from && range.to === now;
           const query = new URLSearchParams({ from, to: now, ...(jobId ? { job: jobId } : {}) });
@@ -51,7 +55,9 @@ export function RangeFilter({ path, range, jobs, jobId }: Props) {
               key={label}
               href={`${path}?${query}`}
               aria-current={active ? "true" : undefined}
-              className={`btn ${active ? "border-series bg-accent-soft" : ""}`}
+              className={`flex h-9 flex-1 items-center justify-center rounded-lg px-3.5 text-sm font-bold whitespace-nowrap transition-colors ${
+                active ? "bg-accent text-white" : "text-muted hover:text-ink"
+              }`}
             >
               {label}
             </Link>

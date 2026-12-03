@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Avatar } from "@/components/avatar";
+import { PageHeader } from "@/components/page-header";
 import { CreateUserForm } from "@/components/user-forms";
 import { requireAdmin } from "@/lib/auth";
 import { getProfiles } from "@/lib/data";
@@ -12,8 +14,9 @@ export default async function AdminUsersPage() {
   const users = await getProfiles();
   return (
     <>
-      <h1>Người dùng</h1>
-      <CreateUserForm />
+      <PageHeader title="Người dùng">
+        <CreateUserForm />
+      </PageHeader>
       <section className="card overflow-x-auto">
         <table className="table">
           <thead>
@@ -28,12 +31,17 @@ export default async function AdminUsersPage() {
             {users.map((user) => (
               <tr key={user.id}>
                 <td>
-                  <Link href={`/admin/users/${user.id}`} className="link">
+                  <Link href={`/admin/users/${user.id}`} className="link flex items-center gap-3 whitespace-nowrap">
+                    <Avatar name={user.full_name || user.email} className="size-8 text-sm" />
                     {user.full_name || "(chưa đặt tên)"}
                   </Link>
                 </td>
                 <td>{user.email}</td>
-                <td className="whitespace-nowrap">{user.role === "admin" ? "Quản trị viên" : "Người dùng"}</td>
+                <td>
+                  <span className={`badge ${user.role === "admin" ? "badge-on" : ""}`}>
+                    {user.role === "admin" ? "Quản trị viên" : "Người dùng"}
+                  </span>
+                </td>
                 <td className="whitespace-nowrap tabular-nums">{formatDate(user.created_at)}</td>
               </tr>
             ))}

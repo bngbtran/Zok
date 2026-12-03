@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DailyChart } from "@/components/daily-chart";
+import { PageHeader } from "@/components/page-header";
 import { RangeFilter } from "@/components/range-filter";
-import { Stat } from "@/components/stat";
+import { Stats } from "@/components/stats";
 import { requireAdmin } from "@/lib/auth";
 import { getDayTotals, getUserTotals, sumMinutes } from "@/lib/data";
 import { formatMinutes } from "@/lib/format";
@@ -17,18 +18,20 @@ export default async function AdminPage({ searchParams }: { searchParams: Search
   const [users, days] = await Promise.all([getUserTotals(range), getDayTotals(range, null, null)]);
   return (
     <>
-      <h1>Tổng quan</h1>
+      <PageHeader title="Tổng quan" />
       <RangeFilter path="/admin" range={range} />
-      <div className="grid gap-4 sm:grid-cols-3">
-        <Stat label="Người dùng" value={users.filter((user) => user.role === "user").length} />
-        <Stat label="Đang làm việc" value={users.filter((user) => user.working_on !== null).length} />
-        <Stat label="Tổng thời gian" value={formatMinutes(sumMinutes(users))} />
-      </div>
-      <section className="card space-y-4">
+      <Stats
+        items={[
+          ["Tổng thời gian", formatMinutes(sumMinutes(users))],
+          ["Đang làm việc", users.filter((user) => user.working_on !== null).length],
+          ["Người dùng", users.filter((user) => user.role === "user").length],
+        ]}
+      />
+      <section className="card space-y-5">
         <h2>Thời gian của mọi người theo ngày</h2>
         <DailyChart data={days} />
       </section>
-      <section className="card space-y-2">
+      <section className="card space-y-5">
         <h2>Thời gian theo người dùng</h2>
         <div className="overflow-x-auto">
           <table className="table">
@@ -48,12 +51,12 @@ export default async function AdminPage({ searchParams }: { searchParams: Search
                     <Link href={`/admin/users/${user.user_id}?${new URLSearchParams(range)}`} className="link">
                       {user.full_name || "(chưa đặt tên)"}
                     </Link>
-                    {user.role === "admin" && <span className="text-muted"> · Quản trị viên</span>}
+                    {user.role === "admin" && <span className="badge ml-2">Quản trị viên</span>}
                   </td>
                   <td>{user.email}</td>
-                  <td>{user.working_on ?? "–"}</td>
+                  <td>{user.working_on === null ? "–" : <span className="badge badge-on">{user.working_on}</span>}</td>
                   <td className="num">{user.entry_count}</td>
-                  <td className="num">{formatMinutes(user.total_minutes)}</td>
+                  <td className="num font-bold">{formatMinutes(user.total_minutes)}</td>
                 </tr>
               ))}
             </tbody>

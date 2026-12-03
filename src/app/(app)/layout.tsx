@@ -1,28 +1,45 @@
 import Link from "next/link";
 import { logout } from "@/app/actions";
-import { Footer } from "@/components/footer";
+import { Avatar } from "@/components/avatar";
+import { Icon } from "@/components/icon";
 import { Logo } from "@/components/logo";
 import { Nav } from "@/components/nav";
 import { requireProfile } from "@/lib/auth";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const profile = await requireProfile();
+  const name = profile.full_name || profile.email;
   return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
-          <Link href="/" aria-label="Zok, trang chính" className="flex">
-            <Logo />
-          </Link>
-          <Nav isAdmin={profile.role === "admin"} />
-          <form action={logout} className="ml-auto flex min-w-0 items-center gap-3">
-            <span className="max-w-40 truncate text-sm text-muted">{profile.full_name || profile.email}</span>
-            <button className="btn">Đăng xuất</button>
+    <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
+      <aside className="flex items-center justify-between px-4 pt-4 lg:sticky lg:top-0 lg:h-dvh lg:flex-col lg:items-stretch lg:justify-start lg:gap-8 lg:overflow-y-auto lg:p-5">
+        <Link href="/" aria-label="Zok, trang chính" className="flex self-start lg:px-2 lg:pt-2">
+          <Logo />
+        </Link>
+        <Nav isAdmin={profile.role === "admin"} />
+        <div className="flex items-center gap-3 lg:mt-auto lg:px-1">
+          <Avatar name={name} className="size-9 text-sm" />
+          <div className="hidden min-w-0 flex-1 lg:block">
+            <p className="truncate text-sm font-bold">{name}</p>
+            <p className="truncate text-xs text-muted">
+              {profile.role === "admin" ? "Quản trị viên" : profile.email}
+            </p>
+          </div>
+          <form action={logout}>
+            <button className="btn-icon" aria-label="Đăng xuất" title="Đăng xuất">
+              <Icon name="logout" />
+            </button>
           </form>
         </div>
-      </header>
-      <main className="mx-auto w-full max-w-5xl space-y-6 px-4 py-8">{children}</main>
-      <Footer />
+        <p className="hidden gap-4 px-1 text-xs font-semibold text-muted lg:flex">
+          <Link href="/about" className="hover:text-ink">
+            Về chúng tôi
+          </Link>
+          <Link href="/brand" className="hover:text-ink">
+            Thương hiệu
+          </Link>
+        </p>
+      </aside>
+      <main className="mx-auto w-full max-w-6xl space-y-4 px-4 pt-6 pb-28 lg:px-6 lg:pt-7 lg:pb-10">{children}</main>
     </div>
   );
 }

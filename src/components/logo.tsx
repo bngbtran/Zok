@@ -1,24 +1,16 @@
 type MarkProps = {
   className?: string;
-  /** Bỏ ô nền, dùng khi đặt thẳng lên nền mận. */
+  /** Bỏ ô nền, dùng khi đặt thẳng lên nền lam. */
   bare?: boolean;
 };
 
-/** Chữ Z: vạch trên là giờ vào, vạch dưới là giờ ra, nét chéo là thời gian ở giữa. */
+/** Chữ Z: vạch trên là giờ vào, vạch dưới màu sen là giờ ra. */
 export function LogoMark({ className = "size-8", bare }: MarkProps) {
   return (
-    <svg
-      viewBox={bare ? "10 10 28 28" : "0 0 48 48"}
-      fill="none"
-      strokeWidth={6.5}
-      strokeLinecap="round"
-      className={className}
-      aria-hidden
-    >
-      {!bare && <rect width="48" height="48" rx="13" fill="#3B1437" />}
-      <path d="M33.5 15 14.5 33" stroke="#FFFFFF" />
-      <path d="M14.5 15h19" stroke="#C8DC6C" />
-      <path d="M14.5 33h19" stroke="#F0562B" />
+    <svg viewBox={bare ? "12 12 24 24.5" : "0 0 48 48"} className={className} aria-hidden>
+      {!bare && <rect width="48" height="48" rx="14" fill="#2F4BF0" />}
+      <path d="M13 12h22v7.5L23 29H13l12-9.5H13z" fill="#FFFFFF" />
+      <rect x="13" y="29" width="22" height="7.5" fill="#FF9ECB" />
     </svg>
   );
 }
@@ -26,8 +18,8 @@ export function LogoMark({ className = "size-8", bare }: MarkProps) {
 /** Cỡ logo đi theo cỡ chữ (mặc định text-2xl). */
 export function Logo({ className = "text-2xl", bare }: MarkProps) {
   return (
-    <span className={`inline-flex items-center gap-[0.4em] font-display leading-none font-bold tracking-tight ${className}`}>
-      <LogoMark bare={bare} className={bare ? "size-[1em]" : "size-[1.35em]"} />
+    <span className={`inline-flex items-center gap-[0.4em] leading-none font-extrabold tracking-tight ${className}`}>
+      <LogoMark bare={bare} className={bare ? "size-[1em]" : "size-[1.4em]"} />
       Zok
     </span>
   );

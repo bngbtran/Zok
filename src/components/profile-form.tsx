@@ -7,8 +7,8 @@ import { FormMessage } from "./form-message";
 export function ProfileForm({ fullName }: { fullName: string }) {
   const [state, action, pending] = useActionState(updateProfile, {});
   return (
-    <form action={action} className="space-y-3">
-      <label className="block space-y-1 text-sm font-medium">
+    <form action={action} className="space-y-4">
+      <label className="field">
         <span>Họ tên</span>
         <input
           key={fullName}
@@ -37,9 +37,9 @@ const PASSWORD_FIELDS = [
 export function PasswordForm() {
   const [state, action, pending] = useActionState(changePassword, {});
   return (
-    <form action={action} className="space-y-3">
+    <form action={action} className="space-y-4">
       {PASSWORD_FIELDS.map(([name, label, autoComplete]) => (
-        <label key={name} className="block space-y-1 text-sm font-medium">
+        <label key={name} className="field">
           <span>{label}</span>
           <input className="input" type="password" name={name} autoComplete={autoComplete} required />
         </label>

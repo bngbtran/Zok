@@ -10,18 +10,20 @@ export const metadata: Metadata = {
 
 // Độ rộng mỗi ô tương ứng tỉ lệ dùng màu.
 const COLORS = [
-  { name: "Mận", hex: "#3B1437", use: "Màu chủ đạo: nền lớn, nút chính, chữ trên nền cốm và hồng.", box: "bg-man text-white sm:flex-[5]" },
-  { name: "Khói", hex: "#F7F4F8", use: "Nền trang, khoảng nghỉ giữa các khối.", box: "bg-khoi text-man sm:flex-[4]" },
-  { name: "Cốm", hex: "#C8DC6C", use: "Giờ vào, hành động bắt đầu.", box: "bg-com text-man sm:flex-[3]" },
-  { name: "Hồng", hex: "#F0562B", use: "Giờ ra, hành động kết thúc.", box: "bg-hong text-man sm:flex-[3]" },
+  { name: "Lam", hex: "#2F4BF0", use: "Màu chủ đạo: nút chính và lúc đang làm việc.", box: "bg-lam text-white sm:flex-[5]" },
+  { name: "Trời", hex: "#CFDFFE", use: "Nền các khối lớn, lúc đang nghỉ.", box: "bg-troi text-muc sm:flex-[4]" },
+  { name: "Sen", hex: "#FF9ECB", use: "Giờ ra và điểm nhấn. Dùng ít.", box: "bg-sen text-muc sm:flex-[3]" },
+  { name: "Mực", hex: "#0D1238", use: "Chữ và lựa chọn đang bật.", box: "bg-muc text-white sm:flex-[3]" },
 ];
+
+const JOB_COLORS = [1, 2, 3, 4, 5, 6, 7, 8];
 
 const LOGO_RULES = [
   "Chừa khoảng trống quanh logo ít nhất bằng một phần tư chiều cao của nó.",
   "Không dùng biểu tượng nhỏ hơn 16 px.",
-  "Không đổi chỗ màu cốm và hồng: vào luôn ở trên, ra luôn ở dưới.",
+  "Vạch màu sen luôn nằm dưới.",
   "Không xoay, kéo méo, đổ bóng hay thêm viền.",
-  "Trên nền mận, bỏ ô nền và đặt thẳng chữ Z lên.",
+  "Trên nền lam, bỏ ô nền và đặt thẳng chữ Z lên.",
   "Khi chỉ in được một màu, dùng bản đơn sắc.",
 ];
 
@@ -33,8 +35,8 @@ const VOICE = [
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="space-y-6">
-      <h2 className="text-2xl">{title}</h2>
+    <section className="space-y-6 pt-20 sm:pt-28">
+      <h2 className="text-3xl sm:text-4xl">{title}</h2>
       {children}
     </section>
   );
@@ -43,105 +45,111 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export default function BrandPage() {
   return (
     <PublicShell>
-      <div className="mx-auto max-w-5xl space-y-16 px-4 py-12 sm:py-16">
-        <header className="max-w-2xl space-y-4">
-          <h1 className="text-4xl font-bold sm:text-5xl">Thương hiệu Zok</h1>
-          <p className="text-lg text-muted">
-            Bảng màu lấy từ mùa thu: cốm ăn cùng hồng chín, đặt trên sắc mận sẫm. Cốm là lúc bắt đầu, hồng là lúc xong
-            việc.
-          </p>
-        </header>
+      <header className="grid items-end gap-x-12 gap-y-5 pt-8 pb-10 sm:pt-14 lg:grid-cols-[3fr_2fr]">
+        <h1 className="text-[clamp(2rem,8.5vw,4rem)] leading-[1.12]">Thương hiệu Zok</h1>
+        <p className="text-lg text-muted">
+          Bảng màu là một hồ sen lúc sáng sớm: nước lam, trời nhạt và một chấm hồng của hoa.
+        </p>
+      </header>
+      <div className="grid gap-4 md:grid-cols-[3fr_2fr]">
+        <div className="flex min-h-72 items-center justify-center rounded-3xl bg-lam md:min-h-96">
+          <LogoMark bare className="size-40 md:size-52" />
+        </div>
+        <div className="grid gap-4">
+          <div className="flex min-h-36 items-center justify-center rounded-3xl bg-troi text-muc">
+            <Logo className="text-5xl" />
+          </div>
+          <div className="flex min-h-36 items-center justify-center rounded-3xl bg-muc text-white">
+            <Logo className="text-5xl" />
+          </div>
+        </div>
+      </div>
 
-        <Section title="Logo">
-          <div className="grid gap-4 md:grid-cols-[3fr_2fr]">
-            <div className="flex min-h-64 items-center justify-center rounded-2xl bg-khoi ring-1 ring-line">
-              <LogoMark className="size-36" />
-            </div>
-            <div className="grid gap-4">
-              <div className="flex min-h-30 items-center justify-center rounded-2xl bg-man text-white">
-                <Logo bare className="text-5xl" />
-              </div>
-              <div className="flex min-h-30 items-center justify-center rounded-2xl bg-com text-man">
-                <Logo className="text-5xl" />
-              </div>
+      <Section title="Logo">
+        <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+          <div className="space-y-6">
+            <p className="max-w-prose text-lg leading-relaxed">
+              Biểu tượng là chữ Z. Vạch trên là giờ vào, vạch dưới màu sen là giờ ra, nét chéo nối hai vạch là khoảng
+              thời gian bạn đã làm.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a href="/brand/zok-mark.svg" download className="btn">
+                Tải biểu tượng (SVG)
+              </a>
+              <a href="/brand/zok-mark-mono.svg" download className="btn">
+                Tải bản đơn sắc (SVG)
+              </a>
             </div>
           </div>
-          <p className="max-w-prose leading-relaxed">
-            Biểu tượng là chữ Z gồm ba nét. Vạch trên màu cốm là giờ vào, vạch dưới màu hồng là giờ ra, nét chéo nối hai
-            vạch là khoảng thời gian bạn đã làm.
-          </p>
-          <ul className="max-w-prose list-disc space-y-2 pl-5 text-muted">
+          <ul className="list-disc space-y-2 pl-5 text-muted">
             {LOGO_RULES.map((rule) => (
               <li key={rule}>{rule}</li>
             ))}
           </ul>
-          <div className="flex flex-wrap gap-3">
-            <a href="/brand/zok-mark.svg" download className="btn">
-              Tải biểu tượng (SVG)
-            </a>
-            <a href="/brand/zok-mark-mono.svg" download className="btn">
-              Tải bản đơn sắc (SVG)
-            </a>
-          </div>
-        </Section>
+        </div>
+      </Section>
 
-        <Section title="Màu sắc">
-          <ul className="flex flex-col overflow-hidden rounded-2xl ring-1 ring-line sm:flex-row">
-            {COLORS.map((color) => (
-              <li key={color.name} className={`flex flex-col justify-between gap-6 p-5 sm:min-h-72 ${color.box}`}>
-                <div>
-                  <p className="font-display text-2xl font-semibold">{color.name}</p>
-                  <CopyHex hex={color.hex} />
-                </div>
-                <p className="text-sm">{color.use}</p>
-              </li>
+      <Section title="Màu sắc">
+        <ul className="flex flex-col gap-4 sm:flex-row">
+          {COLORS.map((color) => (
+            <li
+              key={color.name}
+              className={`flex min-w-0 flex-col justify-between gap-8 rounded-3xl p-6 sm:min-h-72 ${color.box}`}
+            >
+              <div>
+                <p className="text-2xl font-bold tracking-tight">{color.name}</p>
+                <CopyHex hex={color.hex} />
+              </div>
+              <p className="text-sm font-medium">{color.use}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="grid items-center gap-4 pt-4 lg:grid-cols-2 lg:gap-12">
+          <div aria-hidden className="flex h-14 gap-1.5">
+            {JOB_COLORS.map((n) => (
+              <span key={n} className="flex-1 rounded-xl" style={{ background: `var(--job-${n})` }} />
             ))}
-          </ul>
-          <p className="max-w-prose leading-relaxed text-muted">
-            Chữ trên nền cốm và nền hồng luôn là màu mận, không dùng chữ trắng. Thông báo lỗi dùng màu đỏ riêng, không dùng
-            hồng, để giờ ra không bị hiểu nhầm là lỗi.
-          </p>
-        </Section>
-
-        <Section title="Kiểu chữ">
-          <div className="grid gap-10 md:grid-cols-2">
-            <div className="space-y-3">
-              <p className="font-display text-5xl leading-tight font-bold tracking-tight">Giờ nào việc nấy</p>
-              <p className="text-muted">Bricolage Grotesque, dùng cho tên thương hiệu và tiêu đề.</p>
-            </div>
-            <div className="space-y-3">
-              <p className="text-lg leading-relaxed">
-                Hôm nay bạn đã làm 6 giờ 45 phút cho ba công việc. Lượt gần nhất kết thúc lúc 17:30.
-              </p>
-              <p className="text-muted">Be Vietnam Pro, dùng cho nội dung, nút bấm và số liệu.</p>
-            </div>
           </div>
-        </Section>
-
-        <Section title="Giọng văn">
-          <p className="max-w-prose leading-relaxed">
-            Zok nói ngắn, nói đúng việc vừa xảy ra và bước tiếp theo nếu có. Không tung hô, không đổ lỗi.
+          <p className="max-w-prose text-muted">
+            Tám công việc đầu tiên nhận lần lượt tám màu này, các việc sau dùng màu xám. Một việc mang cùng một màu ở mọi
+            biểu đồ, và luôn có tên đi kèm.
           </p>
-          <div>
-            <table className="table table-fixed">
-              <thead>
-                <tr>
-                  <th>Viết thế này</th>
-                  <th className="whitespace-normal">Không viết thế này</th>
-                </tr>
-              </thead>
-              <tbody>
-                {VOICE.map(([good, bad]) => (
-                  <tr key={good}>
-                    <td className="w-1/2 font-medium">{good}</td>
-                    <td className="text-muted">{bad}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        </div>
+      </Section>
+
+      <Section title="Kiểu chữ">
+        <div className="grid items-end gap-8 lg:grid-cols-2 lg:gap-12">
+          <p className="text-5xl leading-[1.15] font-bold tracking-tight sm:text-6xl">Giờ nào việc nấy</p>
+          <div className="space-y-3">
+            <p className="text-lg leading-relaxed">
+              Hôm nay bạn đã làm 6 giờ 45 phút cho ba công việc. Lượt gần nhất kết thúc lúc 17:30.
+            </p>
+            <p className="text-muted">Chỉ dùng Manrope: nét đậm cho tiêu đề và con số, nét thường cho nội dung.</p>
           </div>
-        </Section>
-      </div>
+        </div>
+      </Section>
+
+      <Section title="Giọng văn">
+        <p className="max-w-prose text-lg leading-relaxed">
+          Zok nói ngắn, nói đúng việc vừa xảy ra và bước tiếp theo nếu có. Không tung hô, không đổ lỗi.
+        </p>
+        <table className="table table-fixed">
+          <thead>
+            <tr>
+              <th>Viết thế này</th>
+              <th className="whitespace-normal">Không viết thế này</th>
+            </tr>
+          </thead>
+          <tbody>
+            {VOICE.map(([good, bad]) => (
+              <tr key={good}>
+                <td className="font-bold">{good}</td>
+                <td className="text-muted">{bad}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Section>
     </PublicShell>
   );
 }

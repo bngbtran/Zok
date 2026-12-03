@@ -1,25 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState } from "react";
 import { checkIn, checkOut } from "@/app/actions";
 import { formatClock, formatDateTime } from "@/lib/format";
+import { OTHER_COLOR } from "@/lib/job-colors";
 import type { EntryWithJob, FormState } from "@/lib/types";
+import { useNow } from "@/lib/use-now";
 import { FormMessage } from "./form-message";
 
-// Khối chấm công luôn nền mận: nút vào màu cốm, nút ra màu hồng.
-const PANEL = "rounded-2xl bg-man p-6 text-white sm:p-10";
+// Đang nghỉ: nền trời, nút lam. Đang làm: cả khối chuyển sang lam, nút ra màu sen.
+const PANEL = "flex min-h-80 min-w-0 flex-col justify-between gap-6 rounded-3xl p-6 sm:p-8";
 const BUTTON =
-  "inline-flex items-center justify-center rounded-lg px-6 py-3.5 text-base font-semibold whitespace-nowrap text-man transition-opacity hover:opacity-90 focus-visible:outline-white disabled:opacity-60";
+  "inline-flex h-14 items-center justify-center self-start rounded-2xl px-8 text-base font-bold whitespace-nowrap transition-opacity hover:opacity-90 disabled:opacity-60 max-sm:w-full";
 
 type Props = {
   open: EntryWithJob | null;
   jobs: { id: string; name: string }[];
-  /** Giờ server lúc render, để đồng hồ không lệch khi máy người dùng sai giờ. */
+  colors: Record<string, string>;
+  /** Việc chọn sẵn, thường là việc làm gần nhất. */
+  defaultJob?: string;
   serverNow: number;
 };
 
-export function PunchClock({ open, jobs, serverNow }: Props) {
+export function PunchClock({ open, jobs, colors, defaultJob, serverNow }: Props) {
   const [state, action, pending] = useActionState(
     (prev: FormState, form: FormData) => (form.has("job_id") ? checkIn(prev, form) : checkOut()),
     {},
@@ -27,26 +31,31 @@ export function PunchClock({ open, jobs, serverNow }: Props) {
 
   if (open) {
     return (
-      <form action={action} className={`${PANEL} grid items-end gap-6 sm:grid-cols-[1fr_auto]`}>
-        <div className="min-w-0 space-y-3">
-          <p className="text-lg font-semibold break-words">{open.jobs.name}</p>
-          <Timer key={open.id} since={Date.parse(open.check_in)} serverNow={serverNow} />
-          <p className="text-sm text-man-soft">Vào lúc {formatDateTime(open.check_in)}</p>
-          <FormMessage state={state} onMan />
+      <form action={action} className={`${PANEL} bg-lam text-white`}>
+        <div className="space-y-1">
+          <p className="text-2xl font-bold tracking-tight break-words">{open.jobs.name}</p>
+          <p className="font-medium text-troi">Vào lúc {formatDateTime(open.check_in)}</p>
         </div>
-        <button className={`${BUTTON} bg-hong`} disabled={pending}>
-          {pending ? "Đang lưu…" : "Chấm công ra"}
-        </button>
+        <Timer key={open.id} since={Date.parse(open.check_in)} serverNow={serverNow} />
+        <div className="space-y-3">
+          <FormMessage state={state} plain />
+          <button className={`${BUTTON} bg-sen text-muc focus-visible:outline-white`} disabled={pending}>
+            {pending ? "Đang lưu…" : "Chấm công ra"}
+          </button>
+        </div>
       </form>
     );
   }
 
   if (jobs.length === 0) {
     return (
-      <div className={`${PANEL} space-y-5`}>
-        <FormMessage state={state} onMan />
-        <p>Bạn chưa có công việc nào đang hoạt động.</p>
-        <Link href="/jobs" className={`${BUTTON} bg-com`}>
+      <div className={`${PANEL} bg-troi text-muc`}>
+        <div className="space-y-2">
+          <h2 className="text-2xl">Bạn chưa có công việc nào đang hoạt động.</h2>
+          <p className="font-medium">Thêm một công việc rồi quay lại đây để chấm công.</p>
+          <FormMessage state={state} plain />
+        </div>
+        <Link href="/jobs" className={`${BUTTON} bg-lam text-white`}>
           Thêm công việc
         </Link>
       </div>
@@ -54,36 +63,49 @@ export function PunchClock({ open, jobs, serverNow }: Props) {
   }
 
   return (
-    <form action={action} className={`${PANEL} space-y-4`}>
-      <div className="grid items-end gap-4 sm:grid-cols-[1fr_auto]">
-        <label className="block min-w-0 space-y-2 font-medium">
-          <span>Công việc</span>
-          <select className="input py-3.5 sm:text-base" name="job_id" required defaultValue={jobs[0].id}>
-            {jobs.map((job) => (
-              <option key={job.id} value={job.id}>
-                {job.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button className={`${BUTTON} bg-com`} disabled={pending}>
+    <form action={action} className={`${PANEL} bg-troi text-muc`}>
+      <fieldset className="min-w-0 space-y-4">
+        <legend className="text-2xl font-bold tracking-tight">Bạn sắp làm việc gì?</legend>
+        <div className="relative -m-1 flex max-h-44 flex-wrap gap-2 overflow-y-auto p-1">
+          {jobs.map((job) => (
+            <label
+              key={job.id}
+              className="flex min-h-11 max-w-full cursor-pointer items-center gap-2.5 rounded-xl bg-white/70 px-4 py-2 text-sm font-bold transition-colors hover:bg-white has-checked:bg-muc has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-lam"
+            >
+              <input
+                type="radio"
+                name="job_id"
+                value={job.id}
+                defaultChecked={job.id === (defaultJob ?? jobs[0].id)}
+                required
+                className="sr-only"
+              />
+              <span
+                className="size-3 shrink-0 rounded-full ring-2 ring-white"
+                style={{ background: colors[job.id] ?? OTHER_COLOR }}
+              />
+              <span className="min-w-0 break-words">{job.name}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div className="space-y-3">
+        <FormMessage state={state} plain />
+        <button className={`${BUTTON} bg-lam text-white`} disabled={pending}>
           {pending ? "Đang lưu…" : "Chấm công vào"}
         </button>
       </div>
-      <FormMessage state={state} onMan />
     </form>
   );
 }
 
 function Timer({ since, serverNow }: { since: number; serverNow: number }) {
-  const [now, setNow] = useState(serverNow);
-  useEffect(() => {
-    const offset = serverNow - Date.now();
-    const id = setInterval(() => setNow(Date.now() + offset), 1000);
-    return () => clearInterval(id);
-  }, [serverNow]);
+  const now = useNow(serverNow, 1000);
   return (
-    <p role="timer" className="text-6xl leading-none font-semibold tracking-tight text-com tabular-nums sm:text-7xl">
+    <p
+      role="timer"
+      className="text-[clamp(3.5rem,17vw,5rem)] leading-none font-bold tracking-tighter tabular-nums sm:text-8xl lg:text-[clamp(5rem,9vw,8rem)]"
+    >
       {formatClock(Math.max(0, Math.floor((now - since) / 1000)))}
     </p>
   );

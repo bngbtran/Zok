@@ -1,6 +1,6 @@
 import "server-only";
 import { createClient } from "./supabase";
-import { addDays, startOfDay } from "./format";
+import { addDays, startOfDay, startOfMonth, today } from "./format";
 import type { DayTotal, EntryWithJob, Job, JobTotal, Profile, UserTotal } from "./types";
 
 export const PAGE_SIZE = 20;
@@ -37,6 +37,21 @@ export async function getRecentEntries(userId: string, limit: number): Promise<E
   );
 }
 
+/** Các lượt có phần nào nằm trong ngày đó, kể cả lượt bắt đầu từ hôm trước hoặc chưa kết thúc. */
+export async function getDayEntries(userId: string, day: string): Promise<EntryWithJob[]> {
+  const supabase = await createClient();
+  const start = new Date(startOfDay(day)).toISOString();
+  return unwrap(
+    await supabase
+      .from("time_entries")
+      .select("*, jobs(name)")
+      .eq("user_id", userId)
+      .lt("check_in", startOfDay(addDays(day, 1)))
+      .or(`check_out.is.null,check_out.gt."${start}"`)
+      .order("check_in"),
+  );
+}
+
 export async function getEntries(userId: string, range: Range, jobId: string | null, page: number) {
   const supabase = await createClient();
   const filtered = (columns: string, head: boolean) => {
@@ -62,6 +77,13 @@ export async function getEntries(userId: string, range: Range, jobId: string | n
       .range(offset, offset + PAGE_SIZE - 1),
   );
   return { entries, count: counted.count ?? 0, page: current, pageCount };
+}
+
+/** Số phút từ đầu tháng đến nay của từng công việc. */
+export async function getMonthMinutes(userId: string): Promise<Record<string, number>> {
+  const to = today();
+  const totals = await getJobTotals({ from: startOfMonth(to), to }, userId);
+  return Object.fromEntries(totals.map((job) => [job.job_id, job.total_minutes]));
 }
 
 /** userId null = tất cả mọi người (chỉ admin xem được). */

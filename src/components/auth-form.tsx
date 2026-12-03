@@ -12,9 +12,9 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   return (
     <AuthShell>
       <form action={action} className="w-full max-w-sm space-y-5">
-        <h1>{isSignup ? "Tạo tài khoản" : "Đăng nhập"}</h1>
+        <h1 className="text-4xl">{isSignup ? "Tạo tài khoản" : "Đăng nhập"}</h1>
         {isSignup && (
-          <label className="block space-y-1 text-sm font-medium">
+          <label className="field">
             <span>Họ tên</span>
             <input
               className="input"
@@ -26,11 +26,11 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
             />
           </label>
         )}
-        <label className="block space-y-1 text-sm font-medium">
+        <label className="field">
           <span>Email</span>
           <input className="input" type="email" name="email" autoComplete="email" required defaultValue={state.email} />
         </label>
-        <label className="block space-y-1 text-sm font-medium">
+        <label className="field">
           <span>Mật khẩu</span>
           <input
             className="input"
@@ -41,10 +41,10 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           />
         </label>
         <FormMessage state={state} />
-        <button className="btn-primary w-full py-2.5" disabled={pending}>
+        <button className="btn-primary h-12 w-full" disabled={pending}>
           {pending ? "Đang xử lý…" : isSignup ? "Đăng ký" : "Đăng nhập"}
         </button>
-        <p className="text-sm text-muted">
+        <p className="text-sm font-medium text-muted">
           {isSignup ? "Đã có tài khoản? " : "Chưa có tài khoản? "}
           <Link href={isSignup ? "/login" : "/signup"} className="link">
             {isSignup ? "Đăng nhập" : "Đăng ký"}

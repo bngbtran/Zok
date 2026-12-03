@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { LogList } from "@/components/log-list";
+import { PageHeader } from "@/components/page-header";
 import { RangeFilter } from "@/components/range-filter";
 import { requireUser } from "@/lib/auth";
 import { getJobs } from "@/lib/data";
+import { jobColors } from "@/lib/job-colors";
 import { parseJob, parsePage, parseRange } from "@/lib/params";
 import type { SearchParams } from "@/lib/types";
 
@@ -13,11 +15,19 @@ export default async function LogsPage({ searchParams }: { searchParams: SearchP
   const params = await searchParams;
   const range = parseRange(params);
   const jobId = parseJob(params);
+  const jobs = await getJobs(id);
   return (
     <>
-      <h1>Log chấm công</h1>
-      <RangeFilter path="/logs" range={range} jobs={await getJobs(id)} jobId={jobId} />
-      <LogList path="/logs" userId={id} range={range} jobId={jobId} page={parsePage(params)} />
+      <PageHeader title="Log chấm công" />
+      <RangeFilter path="/logs" range={range} jobs={jobs} jobId={jobId} />
+      <LogList
+        path="/logs"
+        userId={id}
+        range={range}
+        jobId={jobId}
+        page={parsePage(params)}
+        colors={jobColors(jobs)}
+      />
     </>
   );
 }

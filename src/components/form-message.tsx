@@ -1,17 +1,17 @@
 import type { FormState } from "@/lib/types";
 
-/** onMan: dùng trên nền mận. */
-export function FormMessage({ state, onMan }: { state: FormState; onMan?: boolean }) {
+/** plain: giữ màu chữ của khối chứa nó, dùng trên nền màu thương hiệu. */
+export function FormMessage({ state, plain }: { state: FormState; plain?: boolean }) {
   if (state.error) {
     return (
-      <p role="alert" className={`text-sm font-medium ${onMan ? "text-hong-soft" : "text-danger"}`}>
+      <p role="alert" className={`text-sm font-bold ${plain ? "" : "text-danger"}`}>
         {state.error}
       </p>
     );
   }
   if (state.ok) {
     return (
-      <p role="status" className={`text-sm font-medium ${onMan ? "text-com" : "text-good"}`}>
+      <p role="status" className={`text-sm font-bold ${plain ? "" : "text-good"}`}>
         {state.ok}
       </p>
     );

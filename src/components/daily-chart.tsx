@@ -16,13 +16,13 @@ function axisTicks(max: number) {
   return Array.from({ length: count + 1 }, (_, i) => i * step);
 }
 
-export function DailyChart({ data }: { data: DayTotal[] }) {
+export function DailyChart({ data, color = "var(--job-1)" }: { data: DayTotal[]; color?: string }) {
   const ticks = axisTicks(Math.max(...data.map((d) => d.total_minutes)));
   const inHours = ticks[1] >= 60;
-  const tick = { fill: "var(--muted)", fontSize: 12 };
+  const tick = { fill: "var(--muted)", fontSize: 12, fontWeight: 600 };
   return (
-    <div className="h-64">
-      <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 600, height: 256 }}>
+    <div className="h-72">
+      <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 600, height: 288 }}>
         <BarChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} barCategoryGap={data.length > 90 ? 0 : 2}>
           <CartesianGrid vertical={false} stroke="var(--line)" />
           <XAxis
@@ -48,14 +48,14 @@ export function DailyChart({ data }: { data: DayTotal[] }) {
               const row = payload?.[0]?.payload as DayTotal | undefined;
               if (!active || !row) return null;
               return (
-                <div className="rounded-lg border border-line bg-surface px-3 py-2 text-sm shadow-md">
+                <div className="rounded-xl bg-muc px-3.5 py-2.5 text-sm text-white">
                   <p className="font-semibold">{formatMinutes(row.total_minutes)}</p>
-                  <p className="text-muted">{fullDay(row.day)}</p>
+                  <p className="text-troi">{fullDay(row.day)}</p>
                 </div>
               );
             }}
           />
-          <Bar dataKey="total_minutes" fill="var(--series)" maxBarSize={24} radius={[4, 4, 0, 0]} isAnimationActive={false} />
+          <Bar dataKey="total_minutes" fill={color} maxBarSize={28} radius={[6, 6, 0, 0]} isAnimationActive={false} />
         </BarChart>
       </ResponsiveContainer>
     </div>
