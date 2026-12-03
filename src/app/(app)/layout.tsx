@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { logout } from "@/app/actions";
 import { Avatar } from "@/components/avatar";
+import { Credit } from "@/components/credit";
 import { Icon } from "@/components/icon";
 import { Logo } from "@/components/logo";
 import { Nav } from "@/components/nav";
@@ -30,16 +31,22 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             </button>
           </form>
         </div>
-        <p className="hidden gap-4 px-1 text-xs font-semibold text-muted lg:flex">
-          <Link href="/about" className="hover:text-ink">
-            Về chúng tôi
-          </Link>
-          <Link href="/brand" className="hover:text-ink">
-            Thương hiệu
-          </Link>
-        </p>
+        <div className="hidden space-y-3 px-1 lg:block">
+          <p className="flex gap-4 text-xs font-semibold text-muted">
+            <Link href="/about" className="hover:text-ink">
+              Về chúng tôi
+            </Link>
+            <Link href="/brand" className="hover:text-ink">
+              Thương hiệu
+            </Link>
+          </p>
+          <Credit />
+        </div>
       </aside>
-      <main className="mx-auto w-full max-w-6xl space-y-4 px-4 pt-6 pb-28 lg:px-6 lg:pt-7 lg:pb-10">{children}</main>
+      <main className="mx-auto w-full max-w-6xl space-y-4 px-4 pt-6 pb-28 lg:px-6 lg:pt-7 lg:pb-10">
+        {children}
+        <Credit className="pt-4 text-center lg:hidden" />
+      </main>
     </div>
   );
 }

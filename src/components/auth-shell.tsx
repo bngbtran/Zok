@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Credit } from "./credit";
 import { Logo } from "./logo";
 import { WeekArt } from "./week-art";
 
@@ -10,14 +11,17 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           <Logo />
         </Link>
         <main className="flex flex-1 items-start justify-center lg:items-center">{children}</main>
-        <nav className="flex gap-5 text-sm font-semibold text-muted" aria-label="Về Zok">
-          <Link href="/about" className="hover:text-ink">
-            Về chúng tôi
-          </Link>
-          <Link href="/brand" className="hover:text-ink">
-            Thương hiệu
-          </Link>
-        </nav>
+        <footer className="space-y-3">
+          <nav className="flex gap-5 text-sm font-semibold text-muted" aria-label="Về Zok">
+            <Link href="/about" className="hover:text-ink">
+              Về chúng tôi
+            </Link>
+            <Link href="/brand" className="hover:text-ink">
+              Thương hiệu
+            </Link>
+          </nav>
+          <Credit />
+        </footer>
       </div>
       <aside className="order-first flex flex-col gap-8 rounded-3xl bg-la p-4 text-white sm:p-6 lg:order-none lg:p-10">
         <p className="hidden text-5xl leading-[1.15] font-bold tracking-tight lg:block">

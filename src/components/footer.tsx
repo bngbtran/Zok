@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Credit } from "./credit";
 import { Logo } from "./logo";
 
 export function Footer() {
@@ -13,6 +14,7 @@ export function Footer() {
           Thương hiệu
         </Link>
       </nav>
+      <Credit className="w-full border-t border-line pt-4" />
     </footer>
   );
 }
