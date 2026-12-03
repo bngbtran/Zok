@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --page: #f9f9f9;
+  --surface: #ffffff;
+  --ink: #191919;
+  --muted: #666666;
+  --line: #e7e7e7;
+  --axis: #c2c2c2;
+  --accent: #2370cd;
+  --accent-soft: #e8f1fd;
+  --link: #2370cd;
+  --series: #257de0;
+  --danger: #c42b2c;
+  --good: #006c10;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0b0b0b;
+    --surface: #191919;
+    --ink: #efefef;
+    --muted: #9c9c9c;
+    --line: #303030;
+    --axis: #474747;
+    --accent-soft: #14273d;
+    --link: #6aabf1;
+    --series: #338ced;
+    --danger: #f07a7a;
+    --good: #53c556;
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-axis: var(--axis);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-link: var(--link);
+  --color-series: var(--series);
+  --color-danger: var(--danger);
+  --color-good: var(--good);
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-ink;
+  }
+  h1 {
+    @apply text-2xl font-semibold;
+  }
+  h2 {
+    @apply text-base font-semibold;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--series);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-surface p-5;
+  }
+  .input {
+    @apply w-full rounded-lg border border-axis bg-surface px-3 py-2 text-base sm:text-sm;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg border border-axis bg-surface px-3 py-2 text-sm font-medium whitespace-nowrap hover:bg-page disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold whitespace-nowrap text-white hover:brightness-90 disabled:opacity-60;
+  }
+  .link {
+    @apply font-medium text-link underline;
+  }
+  .table {
+    @apply w-full text-left text-sm;
+  }
+  .table th {
+    @apply border-b border-line px-3 py-2 font-medium whitespace-nowrap text-muted;
+  }
+  .table td {
+    @apply border-b border-line px-3 py-2.5 align-top;
+  }
+  .table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+  .table .num {
+    @apply text-right whitespace-nowrap tabular-nums;
+  }
+}
