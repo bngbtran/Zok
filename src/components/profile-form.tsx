@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { changePassword, updateProfile } from "@/app/actions";
+import { changeEmail, changePassword, updateProfile } from "@/app/actions";
 import { FormMessage } from "./form-message";
 
 export function ProfileForm({ fullName }: { fullName: string }) {
@@ -23,6 +23,33 @@ export function ProfileForm({ fullName }: { fullName: string }) {
       <FormMessage state={state} />
       <button className="btn-primary" disabled={pending}>
         {pending ? "Đang lưu…" : "Lưu"}
+      </button>
+    </form>
+  );
+}
+
+export function EmailForm() {
+  const [state, action, pending] = useActionState(changeEmail, {});
+  return (
+    <form action={action} className="space-y-4">
+      <label className="field">
+        <span>Email mới</span>
+        <input
+          className="input"
+          type="email"
+          name="email"
+          autoComplete="email"
+          required
+          defaultValue={state.error ? state.email : undefined}
+        />
+      </label>
+      <label className="field">
+        <span>Mật khẩu hiện tại</span>
+        <input className="input" type="password" name="current_password" autoComplete="current-password" required />
+      </label>
+      <FormMessage state={state} />
+      <button className="btn-primary" disabled={pending}>
+        {pending ? "Đang lưu…" : "Đổi email"}
       </button>
     </form>
   );

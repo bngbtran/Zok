@@ -23,10 +23,10 @@ export function RangeFilter({ path, range, jobs, jobId }: Props) {
       <Form
         key={`${range.from}${range.to}${jobId}`}
         action={path}
-        className="grid w-full grid-cols-2 items-end gap-3 sm:flex sm:w-auto sm:flex-wrap"
+        className="grid w-full grid-cols-2 items-end max-[350px]:grid-cols-1 gap-3 sm:flex sm:w-auto sm:flex-wrap"
       >
         {jobs && (
-          <label className="field max-sm:col-span-2">
+          <label className="field max-sm:col-span-full">
             <span className="text-muted">Công việc</span>
             <select className="input sm:w-48" name="job" defaultValue={jobId ?? ""}>
               <option value="">Tất cả</option>
@@ -40,7 +40,7 @@ export function RangeFilter({ path, range, jobs, jobId }: Props) {
         )}
         <DateInput name="from" label="Từ ngày" defaultValue={range.from} />
         <DateInput name="to" label="Đến ngày" defaultValue={range.to} />
-        <button className="btn max-sm:col-span-2">Lọc</button>
+        <button className="btn max-sm:col-span-full">Lọc</button>
       </Form>
       <div className="flex gap-2 max-sm:w-full">
         {presets.map(([label, from]) => {

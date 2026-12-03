@@ -1,4 +1,4 @@
-/** Chỉ dùng ở server, sau khi đã kiểm tra người gọi là admin. Key này bỏ qua mọi phân quyền. */
+/** Chỉ dùng ở server, sau khi đã kiểm tra người gọi (admin, hoặc chính chủ đã nhập đúng mật khẩu). Key này bỏ qua mọi phân quyền. */
 export const supabaseSecretKey = () => process.env.SUPABASE_SECRET_KEY || null;
 
 export function supabaseEnv() {

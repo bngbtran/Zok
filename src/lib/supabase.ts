@@ -4,7 +4,7 @@ import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { supabaseEnv, supabaseSecretKey } from "./env";
 
-/** Auth Admin API: tạo và xoá người dùng. Null nếu chưa cấu hình secret key. */
+/** Auth Admin API: tạo, xoá người dùng và đổi email của chính mình. Null nếu chưa cấu hình secret key. */
 export function createAuthAdmin() {
   const secret = supabaseSecretKey();
   if (!secret) return null;

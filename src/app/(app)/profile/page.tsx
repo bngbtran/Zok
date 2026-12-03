@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Avatar } from "@/components/avatar";
 import { PageHeader } from "@/components/page-header";
-import { PasswordForm, ProfileForm } from "@/components/profile-form";
+import { EmailForm, PasswordForm, ProfileForm } from "@/components/profile-form";
 import { requireProfile } from "@/lib/auth";
 import { formatDate } from "@/lib/format";
 
@@ -24,10 +24,19 @@ export default async function ProfilePage() {
         </div>
       </section>
       <div className="grid items-start gap-4 lg:grid-cols-2">
-        <section className="card space-y-5">
-          <h2>Thông tin cá nhân</h2>
-          <ProfileForm fullName={profile.full_name} />
-        </section>
+        <div className="grid min-w-0 gap-4">
+          <section className="card space-y-5">
+            <h2>Thông tin cá nhân</h2>
+            <ProfileForm fullName={profile.full_name} />
+          </section>
+          <section className="card space-y-5">
+            <div className="space-y-1">
+              <h2>Đổi email đăng nhập</h2>
+              <p className="text-sm break-words text-muted">Đang dùng: {profile.email}</p>
+            </div>
+            <EmailForm />
+          </section>
+        </div>
         <section className="card space-y-5">
           <h2>Đổi mật khẩu</h2>
           <PasswordForm />

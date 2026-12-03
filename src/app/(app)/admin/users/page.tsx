@@ -18,7 +18,7 @@ export default async function AdminUsersPage() {
         <CreateUserForm />
       </PageHeader>
       <section className="card overflow-x-auto">
-        <table className="table">
+        <table className="table table-stack">
           <thead>
             <tr>
               <th>Họ tên</th>
@@ -31,18 +31,18 @@ export default async function AdminUsersPage() {
             {users.map((user) => (
               <tr key={user.id}>
                 <td>
-                  <Link href={`/admin/users/${user.id}`} className="link flex items-center gap-3 whitespace-nowrap">
+                  <Link href={`/admin/users/${user.id}`} className="link flex items-center gap-3 md:whitespace-nowrap">
                     <Avatar name={user.full_name || user.email} className="size-8 text-sm" />
                     {user.full_name || "(chưa đặt tên)"}
                   </Link>
                 </td>
-                <td>{user.email}</td>
-                <td>
+                <td data-label="Email">{user.email}</td>
+                <td data-label="Vai trò">
                   <span className={`badge ${user.role === "admin" ? "badge-on" : ""}`}>
                     {user.role === "admin" ? "Quản trị viên" : "Người dùng"}
                   </span>
                 </td>
-                <td className="whitespace-nowrap tabular-nums">{formatDate(user.created_at)}</td>
+                <td data-label="Ngày tham gia" className="whitespace-nowrap tabular-nums">{formatDate(user.created_at)}</td>
               </tr>
             ))}
           </tbody>

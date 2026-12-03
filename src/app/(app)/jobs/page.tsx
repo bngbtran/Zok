@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Icon } from "@/components/icon";
 import { CreateJobForm, JobList } from "@/components/job-forms";
 import { PageHeader } from "@/components/page-header";
 import { requireUser } from "@/lib/auth";
@@ -14,10 +12,6 @@ export default async function JobsPage() {
   const [jobs, minutes] = await Promise.all([getJobs(id), getMonthMinutes(id)]);
   return (
     <>
-      <Link href="/" className="link inline-flex items-center gap-2 text-sm">
-        <Icon name="back" className="size-4" />
-        Chấm công
-      </Link>
       <PageHeader title="Công việc">
         <CreateJobForm />
       </PageHeader>

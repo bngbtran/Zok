@@ -34,7 +34,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Search
       <section className="card space-y-5">
         <h2>Thời gian theo người dùng</h2>
         <div className="overflow-x-auto">
-          <table className="table">
+          <table className="table table-stack">
             <thead>
               <tr>
                 <th>Họ tên</th>
@@ -53,10 +53,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Search
                     </Link>
                     {user.role === "admin" && <span className="badge ml-2">Quản trị viên</span>}
                   </td>
-                  <td>{user.email}</td>
-                  <td>{user.working_on === null ? "–" : <span className="badge badge-on">{user.working_on}</span>}</td>
-                  <td className="num">{user.entry_count}</td>
-                  <td className="num font-bold">{formatMinutes(user.total_minutes)}</td>
+                  <td data-label="Email">{user.email}</td>
+                  <td data-label="Đang làm">{user.working_on === null ? "–" : <span className="badge badge-on">{user.working_on}</span>}</td>
+                  <td data-label="Số lượt" className="num">{user.entry_count}</td>
+                  <td data-label="Tổng thời gian" className="num font-bold">{formatMinutes(user.total_minutes)}</td>
                 </tr>
               ))}
             </tbody>

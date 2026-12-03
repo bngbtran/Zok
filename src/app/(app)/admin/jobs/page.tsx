@@ -17,7 +17,7 @@ export default async function AdminJobsPage() {
         {jobs.length === 0 ? (
           <p className="text-sm text-muted">Chưa có công việc nào.</p>
         ) : (
-          <table className="table">
+          <table className="table table-stack">
             <thead>
               <tr>
                 <th>Công việc</th>
@@ -33,17 +33,17 @@ export default async function AdminJobsPage() {
                     <p className="font-bold">{job.name}</p>
                     {job.description && <p className="whitespace-pre-line text-muted">{job.description}</p>}
                   </td>
-                  <td>
+                  <td data-label="Người dùng">
                     <Link href={`/admin/users/${job.user_id}`} className="link">
                       {job.profiles.full_name || job.profiles.email}
                     </Link>
                   </td>
-                  <td>
+                  <td data-label="Trạng thái">
                     <span className={`badge ${job.archived_at ? "" : "badge-on"}`}>
                       {job.archived_at ? "Đã lưu trữ" : "Hoạt động"}
                     </span>
                   </td>
-                  <td className="whitespace-nowrap tabular-nums">{formatDate(job.created_at)}</td>
+                  <td data-label="Ngày tạo" className="whitespace-nowrap tabular-nums">{formatDate(job.created_at)}</td>
                 </tr>
               ))}
             </tbody>

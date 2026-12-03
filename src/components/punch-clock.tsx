@@ -82,9 +82,6 @@ export function PunchClock({ open, jobs, defaultJob, range, minutes, serverNow }
         </button>
       </div>
       <FormMessage state={state} plain />
-      <Link href="/jobs" className="text-sm font-semibold underline underline-offset-4 hover:no-underline">
-        Thêm, sửa công việc
-      </Link>
     </form>
   );
 }
@@ -96,7 +93,7 @@ function Total({ label, minutes }: { label: string; minutes: number }) {
   return (
     <div className="space-y-1">
       <p className="text-sm font-semibold opacity-80">{label}</p>
-      <p className="text-4xl leading-tight font-bold tracking-tight sm:text-5xl">{formatMinutes(minutes)}</p>
+      <p className="text-[clamp(1.75rem,9vw,2.25rem)] leading-tight font-bold tracking-tight sm:text-5xl">{formatMinutes(minutes)}</p>
     </div>
   );
 }

@@ -4,7 +4,7 @@ Next.js (Vercel) + Supabase. Không có backend riêng: server actions của Nex
 
 ## Chức năng
 
-- **User**: đăng ký, đăng nhập, xem/sửa hồ sơ, đổi mật khẩu, thêm/sửa/lưu trữ/xoá công việc, chấm công vào/ra, xem log theo công việc và ngày, báo cáo dạng biểu đồ.
+- **User**: đăng ký, đăng nhập, xem/sửa hồ sơ, đổi email đăng nhập, đổi mật khẩu, thêm/sửa/lưu trữ/xoá công việc, chấm công vào/ra, xem log theo công việc và ngày, báo cáo dạng biểu đồ.
 - **Admin**: thêm/xoá người dùng, đổi vai trò (họ tên và email của người khác chỉ đọc; không xem hay đổi được mật khẩu của họ), sửa/lưu trữ/xoá (không thêm) công việc của từng người, xem tổng quan, báo cáo và log. Admin không chấm công.
 
 Quy tắc:

@@ -9,7 +9,8 @@ import { createAuthAdmin, createClient } from "@/lib/supabase";
 import type { FormState, TimeEntry } from "@/lib/types";
 
 // Các câu lệnh chạy bằng phiên của người dùng và bị RLS giới hạn nên không kiểm tra quyền lại.
-// Riêng createAuthAdmin() bỏ qua phân quyền: luôn gọi requireAdmin() trước.
+// Riêng createAuthAdmin() bỏ qua phân quyền: luôn gọi requireAdmin() trước, hoặc chỉ dùng trên chính tài khoản
+// đang đăng nhập sau khi đã kiểm tra mật khẩu (changeEmail).
 
 const text = (form: FormData, key: string) => String(form.get(key) ?? "").trim();
 const refresh = () => revalidatePath("/", "layout");
@@ -45,6 +46,7 @@ function fail(error: { code?: string; message: string }): FormState {
     case "weak_password":
       return { error: "Mật khẩu quá ngắn, cần ít nhất 6 ký tự." };
     case "email_address_invalid":
+    case "validation_failed":
       return { error: "Email không hợp lệ." };
     case "signup_disabled":
       return { error: "Hệ thống đang tắt đăng ký tài khoản mới." };
@@ -55,6 +57,8 @@ function fail(error: { code?: string; message: string }): FormState {
   console.error(error);
   return { error: "Có lỗi xảy ra, hãy thử lại." };
 }
+
+const NO_SECRET: FormState = { error: "Server chưa cấu hình SUPABASE_SECRET_KEY nên chưa làm được việc này." };
 
 // ---------------------------------------------------------------- Tài khoản
 
@@ -101,6 +105,33 @@ export async function updateProfile(_: FormState, form: FormData): Promise<FormS
   return { ok: "Đã lưu." };
 }
 
+async function checkPassword(supabase: Awaited<ReturnType<typeof createClient>>, email: string, password: string) {
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error?.code === "invalid_credentials") return { error: "Mật khẩu hiện tại không đúng." };
+  return error && fail(error);
+}
+
+/** Email cũng là tên đăng nhập. Trigger trong DB tự cập nhật profiles.email theo. */
+export async function changeEmail(_: FormState, form: FormData): Promise<FormState> {
+  const email = text(form, "email").toLowerCase();
+  if (!email) return { error: "Hãy nhập email mới." };
+  const profile = await requireProfile();
+  if (email === profile.email.toLowerCase()) return { error: "Đây đang là email của bạn.", email };
+
+  const supabase = await createClient();
+  const wrong = await checkPassword(supabase, profile.email, String(form.get("current_password") ?? ""));
+  if (wrong) return { ...wrong, email };
+  // Không dùng auth.updateUser(): nó luôn gửi thư xác nhận, mà dịch vụ thư miễn phí của Supabase không gửi được cho mọi người.
+  const admin = createAuthAdmin();
+  if (!admin) return { ...NO_SECRET, email };
+  const { error } = await admin.updateUserById(profile.id, { email, email_confirm: true });
+  // Email trùng bị Supabase báo thành lỗi 500 không có mã.
+  if (error?.status === 500) return { error: "Không đổi được. Có thể email này đã được đăng ký.", email };
+  if (error) return { ...fail(error), email };
+  refresh();
+  return { ok: `Đã đổi email. Lần sau hãy đăng nhập bằng ${email}.` };
+}
+
 export async function changePassword(_: FormState, form: FormData): Promise<FormState> {
   const current = String(form.get("current_password") ?? "");
   const password = String(form.get("new_password") ?? "");
@@ -109,9 +140,8 @@ export async function changePassword(_: FormState, form: FormData): Promise<Form
 
   const { email } = await requireProfile();
   const supabase = await createClient();
-  const check = await supabase.auth.signInWithPassword({ email, password: current });
-  if (check.error?.code === "invalid_credentials") return { error: "Mật khẩu hiện tại không đúng." };
-  if (check.error) return fail(check.error);
+  const wrong = await checkPassword(supabase, email, current);
+  if (wrong) return wrong;
   const { error } = await supabase.auth.updateUser({ password });
   if (error) return fail(error);
   // Đăng xuất các thiết bị khác, giữ lại phiên này.
@@ -121,7 +151,6 @@ export async function changePassword(_: FormState, form: FormData): Promise<Form
 
 // ---------------------------------------------------------------- Admin quản lý người dùng
 
-const NO_SECRET: FormState = { error: "Server chưa cấu hình SUPABASE_SECRET_KEY nên chưa làm được việc này." };
 const roleField = (form: FormData) => (form.get("role") === "admin" ? "admin" : "user");
 
 export async function adminCreateUser(_: FormState, form: FormData): Promise<FormState> {

@@ -27,10 +27,10 @@ export function DateInput({ name, label, defaultValue }: { name: string; label: 
       <label htmlFor={`date-${name}`} className="block text-muted">
         {label}
       </label>
-      <div className="relative sm:w-40">
+      <div className="relative sm:w-42 lg:w-40">
         <input
           id={`date-${name}`}
-          className="input pr-11 tabular-nums"
+          className="input pr-11 sm:tabular-nums max-sm:pr-8 max-sm:pl-2.5 max-sm:tracking-tight"
           inputMode="numeric"
           autoComplete="off"
           placeholder="DD/MM/YYYY"
@@ -42,7 +42,7 @@ export function DateInput({ name, label, defaultValue }: { name: string; label: 
             input?.setCustomValidity(text && !iso ? "Nhập ngày theo dạng DD/MM/YYYY, ví dụ 03/12/2026." : "");
           }}
         />
-        <div className="absolute inset-y-0 right-0 w-11 overflow-hidden rounded-r-xl text-muted hover:text-ink">
+        <div className="absolute inset-y-0 right-0 w-11 max-sm:w-9 overflow-hidden rounded-r-xl text-muted hover:text-ink">
           <Icon name="calendar" className="absolute inset-0 m-auto size-5" />
           <input
             type="date"

@@ -46,7 +46,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         </button>
         <p className="text-sm font-medium text-muted">
           {isSignup ? "Đã có tài khoản? " : "Chưa có tài khoản? "}
-          <Link href={isSignup ? "/login" : "/signup"} className="link">
+          <Link href={isSignup ? "/login" : "/signup"} className="link inline-block py-2">
             {isSignup ? "Đăng nhập" : "Đăng ký"}
           </Link>
         </p>

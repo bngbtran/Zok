@@ -106,10 +106,10 @@ function JobItem({ job, color, minutes }: { job: Job; color: string; minutes: nu
       </div>
       <FormMessage state={archiveState} />
       <FormMessage state={deleteState} />
-      <div className="mt-auto flex items-end justify-between gap-3">
+      <div className="mt-auto flex items-end justify-between gap-2">
         <div>
           <p className="text-sm font-semibold text-muted">Tháng này</p>
-          <p className="text-xl font-bold tracking-tight">{formatMinutes(minutes)}</p>
+          <p className="text-xl font-bold tracking-tight whitespace-nowrap max-[350px]:text-lg">{formatMinutes(minutes)}</p>
         </div>
         <div className="-mr-2 -mb-2 flex">
           <button className="btn-icon" aria-label="Sửa" title="Sửa" onClick={() => setDialog("edit")}>

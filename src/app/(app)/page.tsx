@@ -16,9 +16,12 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
   ]);
   const active = jobs.filter((job) => !job.archived_at);
   return (
-    <>
+    <div className="flex flex-col gap-4">
       <h1 className="sr-only">Chấm công</h1>
-      <RangeFilter path="/" range={range} />
+      {/* Điện thoại (cả khi xoay ngang): nút chấm công nằm trên để khỏi phải cuộn. */}
+      <div className="max-lg:order-last">
+        <RangeFilter path="/" range={range} />
+      </div>
       <PunchClock
         open={open}
         jobs={active}
@@ -27,6 +30,6 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
         minutes={minutes}
         serverNow={new Date().getTime()}
       />
-    </>
+    </div>
   );
 }
