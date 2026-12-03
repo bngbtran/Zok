@@ -14,7 +14,7 @@ type Props = {
 
 /** Các lượt trong ngày đặt đúng vị trí trên trục giờ; tự nới trục khi làm sớm hoặc khuya. */
 export function DayTimeline({ entries, dayStart, serverNow }: Props) {
-  const now = useNow(serverNow, 30_000);
+  const now = useNow(serverNow);
   const hour = (time: number) => Math.min(24, Math.max(0, (time - dayStart) / HOUR));
   const spans = entries.map((entry) => ({
     ...entry,

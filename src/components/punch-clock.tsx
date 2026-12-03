@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { checkIn, checkOut } from "@/app/actions";
-import { formatClock, formatDateTime } from "@/lib/format";
+import { formatDateTime, formatMinutes } from "@/lib/format";
 import { OTHER_COLOR } from "@/lib/job-colors";
 import type { EntryWithJob, FormState } from "@/lib/types";
 import { useNow } from "@/lib/use-now";
@@ -36,7 +36,7 @@ export function PunchClock({ open, jobs, colors, defaultJob, serverNow }: Props)
           <p className="text-2xl font-bold tracking-tight break-words">{open.jobs.name}</p>
           <p className="font-medium text-bacha">Vào lúc {formatDateTime(open.check_in)}</p>
         </div>
-        <Timer key={open.id} since={Date.parse(open.check_in)} serverNow={serverNow} />
+        <Elapsed key={open.id} since={Date.parse(open.check_in)} serverNow={serverNow} />
         <div className="space-y-3">
           <FormMessage state={state} plain />
           <button className={`${BUTTON} bg-nang text-dem focus-visible:outline-white`} disabled={pending}>
@@ -99,14 +99,16 @@ export function PunchClock({ open, jobs, colors, defaultJob, serverNow }: Props)
   );
 }
 
-function Timer({ since, serverNow }: { since: number; serverNow: number }) {
-  const now = useNow(serverNow, 1000);
+function Elapsed({ since, serverNow }: { since: number; serverNow: number }) {
+  const now = useNow(serverNow);
   return (
-    <p
-      role="timer"
-      className="text-[clamp(3.5rem,17vw,5rem)] leading-none font-bold tracking-tighter tabular-nums sm:text-8xl lg:text-[clamp(5rem,9vw,8rem)]"
-    >
-      {formatClock(Math.max(0, Math.floor((now - since) / 1000)))}
-    </p>
+    <div className="space-y-3">
+      <p role="timer" className="text-5xl leading-tight font-bold tracking-tight sm:text-7xl">
+        {formatMinutes(Math.max(0, Math.floor((now - since) / 60_000)))}
+      </p>
+      <p className="text-sm font-medium text-bacha">
+        Tắt trình duyệt hay tắt máy vẫn tính giờ. Xong việc, bạn mở lại Zok và bấm ra.
+      </p>
+    </div>
   );
 }

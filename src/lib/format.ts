@@ -29,13 +29,6 @@ export function formatMinutes(total: number) {
   return minutes === 0 ? `${hours} giờ` : `${hours} giờ ${minutes} phút`;
 }
 
-/** 3725 -> "01:02:05" */
-export function formatClock(seconds: number) {
-  return [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
-    .map((n) => String(n).padStart(2, "0"))
-    .join(":");
-}
-
 // Ngày dạng "YYYY-MM-DD" theo giờ Việt Nam.
 export const today = () => dayKey.format(new Date());
 export const addDays = (day: string, n: number) =>
