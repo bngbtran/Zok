@@ -37,21 +37,6 @@ export async function getRecentEntries(userId: string, limit: number): Promise<E
   );
 }
 
-/** Các lượt có phần nào nằm trong ngày đó, kể cả lượt bắt đầu từ hôm trước hoặc chưa kết thúc. */
-export async function getDayEntries(userId: string, day: string): Promise<EntryWithJob[]> {
-  const supabase = await createClient();
-  const start = new Date(startOfDay(day)).toISOString();
-  return unwrap(
-    await supabase
-      .from("time_entries")
-      .select("*, jobs(name)")
-      .eq("user_id", userId)
-      .lt("check_in", startOfDay(addDays(day, 1)))
-      .or(`check_out.is.null,check_out.gt."${start}"`)
-      .order("check_in"),
-  );
-}
-
 export async function getEntries(userId: string, range: Range, jobId: string | null, page: number) {
   const supabase = await createClient();
   const filtered = (columns: string, head: boolean) => {

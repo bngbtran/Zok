@@ -8,7 +8,6 @@ type Item = [href: string, label: string, icon: IconName];
 
 const USER_LINKS: Item[] = [
   ["/", "Chấm công", "clock"],
-  ["/jobs", "Công việc", "briefcase"],
   ["/logs", "Log", "list"],
   ["/reports", "Báo cáo", "chart"],
   ["/profile", "Hồ sơ", "user"],
