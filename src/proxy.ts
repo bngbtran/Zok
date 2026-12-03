@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { supabaseEnv } from "@/lib/env";
 
-const PUBLIC_PATHS = ["/login", "/signup"];
+const PUBLIC_PATHS = ["/login", "/signup", "/about", "/brand"];
 
 /** Làm mới phiên đăng nhập và chặn người chưa đăng nhập. Phân quyền thật nằm ở RLS và lib/auth.ts. */
 export async function proxy(request: NextRequest) {
@@ -30,5 +30,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api/|_next/static|_next/image|favicon.ico).*)"],
+  matcher: ["/((?!api/|_next/static|_next/image|.*\\.svg$).*)"],
 };

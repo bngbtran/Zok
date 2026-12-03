@@ -3,16 +3,16 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { login, signup } from "@/app/actions";
+import { AuthShell } from "./auth-shell";
 import { FormMessage } from "./form-message";
 
 export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const isSignup = mode === "signup";
   const [state, action, pending] = useActionState(isSignup ? signup : login, {});
   return (
-    <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center p-4">
-      <p className="mb-6 text-center text-3xl font-semibold text-link">Zok</p>
-      <form action={action} className="card space-y-4">
-        <h1 className="text-xl">{isSignup ? "Tạo tài khoản" : "Đăng nhập"}</h1>
+    <AuthShell>
+      <form action={action} className="w-full max-w-sm space-y-5">
+        <h1>{isSignup ? "Tạo tài khoản" : "Đăng nhập"}</h1>
         {isSignup && (
           <label className="block space-y-1 text-sm font-medium">
             <span>Họ tên</span>
@@ -41,16 +41,16 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           />
         </label>
         <FormMessage state={state} />
-        <button className="btn-primary w-full" disabled={pending}>
+        <button className="btn-primary w-full py-2.5" disabled={pending}>
           {pending ? "Đang xử lý…" : isSignup ? "Đăng ký" : "Đăng nhập"}
         </button>
-        <p className="text-center text-sm text-muted">
+        <p className="text-sm text-muted">
           {isSignup ? "Đã có tài khoản? " : "Chưa có tài khoản? "}
           <Link href={isSignup ? "/login" : "/signup"} className="link">
             {isSignup ? "Đăng nhập" : "Đăng ký"}
           </Link>
         </p>
       </form>
-    </main>
+    </AuthShell>
   );
 }

@@ -30,8 +30,8 @@ export function Nav({ isAdmin }: { isAdmin: boolean }) {
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap ${
-              active ? "bg-accent-soft text-ink" : "text-muted hover:text-ink"
+            className={`rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
+              active ? "bg-accent text-on-accent" : "text-muted hover:bg-accent-soft hover:text-ink"
             }`}
           >
             {label}

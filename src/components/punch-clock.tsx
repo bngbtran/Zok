@@ -7,6 +7,11 @@ import { formatClock, formatDateTime } from "@/lib/format";
 import type { EntryWithJob, FormState } from "@/lib/types";
 import { FormMessage } from "./form-message";
 
+// Khối chấm công luôn nền mận: nút vào màu cốm, nút ra màu hồng.
+const PANEL = "rounded-2xl bg-man p-6 text-white sm:p-10";
+const BUTTON =
+  "inline-flex items-center justify-center rounded-lg px-6 py-3.5 text-base font-semibold whitespace-nowrap text-man transition-opacity hover:opacity-90 focus-visible:outline-white disabled:opacity-60";
+
 type Props = {
   open: EntryWithJob | null;
   jobs: { id: string; name: string }[];
@@ -22,13 +27,14 @@ export function PunchClock({ open, jobs, serverNow }: Props) {
 
   if (open) {
     return (
-      <form action={action} className="card space-y-4 text-center">
-        <p className="text-sm text-muted">Đang làm</p>
-        <p className="text-xl font-semibold break-words">{open.jobs.name}</p>
-        <Timer key={open.id} since={Date.parse(open.check_in)} serverNow={serverNow} />
-        <p className="text-sm text-muted">Vào lúc {formatDateTime(open.check_in)}</p>
-        <FormMessage state={state} />
-        <button className="btn-primary w-full py-3 text-base sm:w-64" disabled={pending}>
+      <form action={action} className={`${PANEL} grid items-end gap-6 sm:grid-cols-[1fr_auto]`}>
+        <div className="min-w-0 space-y-3">
+          <p className="text-lg font-semibold break-words">{open.jobs.name}</p>
+          <Timer key={open.id} since={Date.parse(open.check_in)} serverNow={serverNow} />
+          <p className="text-sm text-man-soft">Vào lúc {formatDateTime(open.check_in)}</p>
+          <FormMessage state={state} onMan />
+        </div>
+        <button className={`${BUTTON} bg-hong`} disabled={pending}>
           {pending ? "Đang lưu…" : "Chấm công ra"}
         </button>
       </form>
@@ -37,10 +43,10 @@ export function PunchClock({ open, jobs, serverNow }: Props) {
 
   if (jobs.length === 0) {
     return (
-      <div className="card space-y-4 text-center">
-        <FormMessage state={state} />
+      <div className={`${PANEL} space-y-5`}>
+        <FormMessage state={state} onMan />
         <p>Bạn chưa có công việc nào đang hoạt động.</p>
-        <Link href="/jobs" className="btn-primary">
+        <Link href="/jobs" className={`${BUTTON} bg-com`}>
           Thêm công việc
         </Link>
       </div>
@@ -48,21 +54,23 @@ export function PunchClock({ open, jobs, serverNow }: Props) {
   }
 
   return (
-    <form action={action} className="card space-y-4">
-      <label className="block space-y-1 text-sm font-medium">
-        <span>Công việc</span>
-        <select className="input" name="job_id" required defaultValue={jobs[0].id}>
-          {jobs.map((job) => (
-            <option key={job.id} value={job.id}>
-              {job.name}
-            </option>
-          ))}
-        </select>
-      </label>
-      <FormMessage state={state} />
-      <button className="btn-primary w-full py-3 text-base" disabled={pending}>
-        {pending ? "Đang lưu…" : "Chấm công vào"}
-      </button>
+    <form action={action} className={`${PANEL} space-y-4`}>
+      <div className="grid items-end gap-4 sm:grid-cols-[1fr_auto]">
+        <label className="block min-w-0 space-y-2 font-medium">
+          <span>Công việc</span>
+          <select className="input py-3.5 sm:text-base" name="job_id" required defaultValue={jobs[0].id}>
+            {jobs.map((job) => (
+              <option key={job.id} value={job.id}>
+                {job.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button className={`${BUTTON} bg-com`} disabled={pending}>
+          {pending ? "Đang lưu…" : "Chấm công vào"}
+        </button>
+      </div>
+      <FormMessage state={state} onMan />
     </form>
   );
 }
@@ -75,7 +83,7 @@ function Timer({ since, serverNow }: { since: number; serverNow: number }) {
     return () => clearInterval(id);
   }, [serverNow]);
   return (
-    <p role="timer" className="text-5xl font-semibold tabular-nums">
+    <p role="timer" className="text-6xl leading-none font-semibold tracking-tight text-com tabular-nums sm:text-7xl">
       {formatClock(Math.max(0, Math.floor((now - since) / 1000)))}
     </p>
   );

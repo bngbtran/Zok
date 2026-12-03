@@ -15,6 +15,10 @@ Quy tắc:
 - Công việc đã có log thì không xoá được, chỉ lưu trữ.
 - Ngày tính theo giờ Việt Nam; ca qua đêm tính vào ngày chấm công vào.
 
+## Thương hiệu
+
+Trang công khai `/about` (về chúng tôi) và `/brand` (logo, màu, kiểu chữ, giọng văn). Màu khai báo trong [src/app/globals.css](src/app/globals.css), logo trong [src/components/logo.tsx](src/components/logo.tsx) và [public/brand](public/brand).
+
 ## Cài đặt
 
 ### 1. Supabase
