@@ -110,7 +110,7 @@
     @apply min-w-0 rounded-3xl bg-surface p-5 sm:p-6;
   }
   .field {
-    @apply block space-y-1.5 text-sm font-semibold;
+    @apply block space-y-2.5 text-sm font-semibold;
   }
   .field > span {
     display: block;
@@ -118,8 +118,88 @@
   .input {
     @apply h-11 w-full rounded-xl border border-axis bg-surface px-3.5 text-base font-medium text-ink transition-colors hover:border-muted sm:text-sm;
   }
+  /* Viền focus trùng với viền ô, không vẽ thêm vòng thứ hai sát vào nhãn. */
+  .input:focus-visible {
+    outline-offset: -1px;
+  }
   textarea.input {
     @apply h-auto py-2.5;
+  }
+  select.input {
+    appearance: none;
+    cursor: pointer;
+    display: block;
+    padding-block: 0;
+    padding-right: 2.5rem;
+    line-height: calc(2.75rem - 2px);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b8579' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.875rem center;
+    background-size: 1.125rem;
+  }
+  /* Danh sách chọn theo giao diện Zok. Trình duyệt chưa hỗ trợ sẽ dùng danh sách mặc định của máy. */
+  @supports (appearance: base-select) {
+    select.input,
+    select.input::picker(select) {
+      appearance: base-select;
+    }
+    /* Che phần tên quá dài để không đè lên mũi tên. */
+    select.input {
+      position: relative;
+    }
+    select.input::picker-icon {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 2.75rem;
+      background: inherit;
+      background-color: var(--surface);
+    }
+    select.input::picker(select) {
+      margin-block: 0.5rem;
+      max-width: calc(100vw - 4.5rem);
+      max-height: 18rem;
+      padding: 0.375rem;
+      line-height: 1.4;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 12px 32px rgb(4 20 14 / 0.18);
+    }
+    select.input option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 2.5rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.625rem;
+      font-weight: 600;
+      white-space: normal;
+      cursor: pointer;
+    }
+    select.input option + option {
+      margin-top: 0.125rem;
+    }
+    select.input option:is(:hover, :focus-visible) {
+      background: var(--tint);
+      outline: none;
+    }
+    select.input option:checked {
+      background: var(--accent-soft);
+      color: var(--link);
+    }
+    select.input option:checked:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: -2px;
+    }
+    select.input option::checkmark {
+      order: 1;
+    }
   }
   .btn,
   .btn-primary,

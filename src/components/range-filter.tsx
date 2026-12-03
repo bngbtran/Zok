@@ -46,7 +46,7 @@ export function RangeFilter({ path, range, jobs, jobId }: Props) {
         </label>
         <button className="btn max-sm:col-span-2">Lọc</button>
       </form>
-      <div className="flex rounded-xl bg-tint p-1 max-sm:w-full">
+      <div className="flex gap-2 max-sm:w-full">
         {presets.map(([label, from]) => {
           const active = range.from === from && range.to === now;
           const query = new URLSearchParams({ from, to: now, ...(jobId ? { job: jobId } : {}) });
@@ -55,8 +55,8 @@ export function RangeFilter({ path, range, jobs, jobId }: Props) {
               key={label}
               href={`${path}?${query}`}
               aria-current={active ? "true" : undefined}
-              className={`flex h-9 flex-1 items-center justify-center rounded-lg px-3.5 text-sm font-bold whitespace-nowrap transition-colors ${
-                active ? "bg-accent text-white" : "text-muted hover:text-ink"
+              className={`flex h-11 flex-1 items-center justify-center rounded-xl px-4 text-sm font-bold whitespace-nowrap transition-colors max-sm:px-2 ${
+                active ? "bg-accent text-white" : "bg-tint text-ink hover:bg-accent-soft"
               }`}
             >
               {label}

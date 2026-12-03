@@ -27,7 +27,7 @@ export function Nav({ isAdmin }: { isAdmin: boolean }) {
   return (
     <nav
       aria-label="Chính"
-      className="fixed inset-x-0 bottom-0 z-10 flex border-t border-line bg-surface px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:static lg:flex-col lg:gap-1 lg:border-0 lg:bg-transparent lg:p-0"
+      className="fixed inset-x-0 bottom-0 z-10 flex border-t border-line bg-surface px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:static lg:flex-col lg:gap-1 lg:border-0 lg:bg-transparent lg:px-0 lg:py-5"
     >
       {(isAdmin ? ADMIN_LINKS : USER_LINKS).map(([href, label, icon]) => {
         const active = href === "/" || href === "/admin" ? pathname === href : pathname.startsWith(href);
@@ -36,8 +36,10 @@ export function Nav({ isAdmin }: { isAdmin: boolean }) {
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`flex min-w-0 flex-1 flex-col items-center gap-1 rounded-xl py-1.5 text-xs font-bold whitespace-nowrap transition-colors lg:h-11 lg:flex-none lg:flex-row lg:gap-3 lg:px-3.5 lg:py-0 lg:text-sm ${
-              active ? "text-link lg:bg-surface" : "text-muted hover:text-ink lg:hover:bg-surface/60"
+            className={`flex min-w-0 flex-1 flex-col items-center gap-1 rounded-xl py-1.5 text-xs font-bold whitespace-nowrap transition-colors lg:h-11 lg:flex-none lg:flex-row lg:gap-3 lg:px-3.5 lg:py-0 lg:text-sm lg:focus-visible:outline-white ${
+              active
+                ? "text-link lg:bg-bacha lg:text-dem"
+                : "text-muted hover:text-ink lg:text-white/85 lg:hover:bg-white/10 lg:hover:text-white"
             }`}
           >
             <Icon name={icon} className="size-5.5 lg:size-5" />
