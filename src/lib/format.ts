@@ -1,4 +1,4 @@
-export const TIME_ZONE = "Asia/Ho_Chi_Minh";
+const TIME_ZONE = "Asia/Ho_Chi_Minh";
 const DAY_MS = 86_400_000;
 
 const dayKey = new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE });

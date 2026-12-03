@@ -4,7 +4,7 @@ import { addDays, dayOf, startOfDay, startOfMonth, today } from "./format";
 import { isAllTime, parseRange } from "./params";
 import type { DayTotal, EntryWithJob, Job, JobTotal, Profile, Range, UserTotal } from "./types";
 
-export const PAGE_SIZE = 20;
+const PAGE_SIZE = 20;
 
 function unwrap<T>({ data, error }: { data: unknown; error: { message: string } | null }): T {
   if (error) throw new Error(error.message);
