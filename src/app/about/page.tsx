@@ -9,9 +9,9 @@ export const metadata: Metadata = {
 };
 
 const EXAMPLE = [
-  { label: "Bấm vào", value: "08:02:11", note: "Chọn công việc rồi bắt đầu.", box: "bg-troi" },
-  { label: "Bấm ra", value: "11:45:10", note: "Xong việc thì kết thúc lượt.", box: "bg-sen" },
-  { label: "Zok ghi", value: "3 giờ 43 phút", note: "Lẻ 59 giây nên tính thêm một phút.", box: "bg-[#ffd15c]" },
+  { label: "Bấm vào", value: "08:02:11", note: "Chọn công việc rồi bắt đầu.", box: "bg-bacha" },
+  { label: "Bấm ra", value: "11:45:10", note: "Xong việc thì kết thúc lượt.", box: "bg-nang" },
+  { label: "Zok ghi", value: "3 giờ 43 phút", note: "Lẻ 59 giây nên tính thêm một phút.", box: "bg-la text-white" },
 ];
 
 const RULES = [
@@ -58,7 +58,7 @@ export default function AboutPage() {
           </Link>
         </div>
       </section>
-      <div className="rounded-3xl bg-lam p-4 sm:p-8">
+      <div className="rounded-3xl bg-la p-4 sm:p-8">
         <WeekArt className="h-72 sm:h-96" />
       </div>
 
@@ -70,7 +70,7 @@ export default function AboutPage() {
             việc và vẽ biểu đồ giúp bạn.
           </p>
         </div>
-        <dl className="grid gap-4 text-muc md:grid-cols-3">
+        <dl className="grid gap-4 text-dem md:grid-cols-3">
           {EXAMPLE.map((step) => (
             <div key={step.label} className={`flex min-h-52 flex-col justify-between gap-8 rounded-3xl p-6 ${step.box}`}>
               <dt className="text-lg font-bold">{step.label}</dt>

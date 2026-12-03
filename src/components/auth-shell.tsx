@@ -19,7 +19,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           </Link>
         </nav>
       </div>
-      <aside className="order-first flex flex-col gap-8 rounded-3xl bg-lam p-4 text-white sm:p-6 lg:order-none lg:p-10">
+      <aside className="order-first flex flex-col gap-8 rounded-3xl bg-la p-4 text-white sm:p-6 lg:order-none lg:p-10">
         <p className="hidden text-5xl leading-[1.15] font-bold tracking-tight lg:block">
           Làm bao lâu,
           <br />

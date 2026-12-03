@@ -16,7 +16,7 @@ function axisTicks(max: number) {
   return Array.from({ length: count + 1 }, (_, i) => i * step);
 }
 
-export function DailyChart({ data, color = "var(--job-1)" }: { data: DayTotal[]; color?: string }) {
+export function DailyChart({ data, color = "var(--chart)" }: { data: DayTotal[]; color?: string }) {
   const ticks = axisTicks(Math.max(...data.map((d) => d.total_minutes)));
   const inHours = ticks[1] >= 60;
   const tick = { fill: "var(--muted)", fontSize: 12, fontWeight: 600 };
@@ -48,9 +48,9 @@ export function DailyChart({ data, color = "var(--job-1)" }: { data: DayTotal[];
               const row = payload?.[0]?.payload as DayTotal | undefined;
               if (!active || !row) return null;
               return (
-                <div className="rounded-xl bg-muc px-3.5 py-2.5 text-sm text-white">
+                <div className="rounded-xl bg-dem px-3.5 py-2.5 text-sm text-white">
                   <p className="font-semibold">{formatMinutes(row.total_minutes)}</p>
-                  <p className="text-troi">{fullDay(row.day)}</p>
+                  <p className="text-bacha">{fullDay(row.day)}</p>
                 </div>
               );
             }}

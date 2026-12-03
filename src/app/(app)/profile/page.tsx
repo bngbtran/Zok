@@ -13,7 +13,7 @@ export default async function ProfilePage() {
   return (
     <>
       <PageHeader title="Hồ sơ" />
-      <section className="flex flex-wrap items-center gap-5 rounded-3xl bg-troi p-6 text-muc sm:p-8">
+      <section className="flex flex-wrap items-center gap-5 rounded-3xl bg-bacha p-6 text-dem sm:p-8">
         <Avatar name={name} className="size-20 text-4xl" />
         <div className="min-w-0 space-y-1">
           <h2 className="text-2xl break-words">{name}</h2>

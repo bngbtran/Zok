@@ -1,10 +1,10 @@
 // Hình thương hiệu: một tuần làm việc, mỗi cột một ngày, mỗi khối một lượt chấm công.
 // Số là độ dài tương đối; màu "" là khoảng nghỉ.
 const L = "bg-white";
-const T = "bg-troi";
-const S = "bg-sen";
-const N = "bg-[#ffd15c]";
-const D = "bg-[#7f93ff]";
+const T = "bg-bacha";
+const S = "bg-nang";
+const N = "bg-[#ffb59a]";
+const D = "bg-[#4fa37f]";
 const WEEK: [string, [number, string][]][] = [
   ["T2", [[1, ""], [4, T], [0.5, ""], [3, S], [2, ""]]],
   ["T3", [[2, ""], [2, L], [3.5, D], [0.5, ""], [2, S], [0.5, ""]]],

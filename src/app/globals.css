@@ -1,55 +1,57 @@
 @import "tailwindcss";
 
-/* Bộ nhận diện Zok: lam, trời, sen, mực. Xem trang /brand. */
+/* Bộ nhận diện Zok: lá, bạc hà, nắng, đêm. Xem trang /brand. */
 :root {
   color-scheme: light dark;
-  --page: #e9effc;
+  --page: #e8f2ec;
   --surface: #ffffff;
-  --tint: #f2f5fe;
-  --ink: #0d1238;
-  --muted: #555c7f;
-  --line: #e1e7f6;
-  --axis: #bac4df;
-  --accent: #2f4bf0;
-  --accent-soft: #dfe7ff;
-  --link: #2f4bf0;
-  --danger: #c4183c;
-  --good: #0a7562;
+  --tint: #f1f7f3;
+  --ink: #06261c;
+  --muted: #4b6459;
+  --line: #dde9e2;
+  --axis: #b3c9bd;
+  --accent: #0b4d3a;
+  --accent-soft: #d5ecdf;
+  --link: #0b5f46;
+  --chart: #0b4d3a;
+  --danger: #b8222f;
+  --good: #0c6b4c;
   /* Màu công việc, theo thứ tự tạo. Thứ tự đã kiểm tra cho người mù màu, đừng đổi chỗ. */
-  --job-1: #2f4bf0;
-  --job-2: #f0559b;
-  --job-3: #e89b0c;
-  --job-4: #0f9f8f;
-  --job-5: #e8562a;
-  --job-6: #1b93d6;
-  --job-7: #3c9a2e;
-  --job-8: #8a4fe0;
-  --job-other: #8089a8;
+  --job-1: #0c7a55;
+  --job-2: #eda213;
+  --job-3: #3f6fe0;
+  --job-4: #e8622c;
+  --job-5: #17a3b8;
+  --job-6: #e0568f;
+  --job-7: #6f9a1e;
+  --job-8: #8a55d6;
+  --job-other: #84958c;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --page: #090c1b;
-    --surface: #151a33;
-    --tint: #1d2342;
-    --ink: #eef1ff;
-    --muted: #a5adce;
-    --line: #2a3157;
-    --axis: #4a5488;
-    --accent: #4460ff;
-    --accent-soft: #27306a;
-    --link: #a6b6ff;
-    --danger: #ff8fa3;
-    --good: #5fd6c0;
-    --job-1: #5a78ff;
-    --job-2: #e0558f;
-    --job-3: #c98a12;
-    --job-4: #17a091;
-    --job-5: #e0623a;
-    --job-6: #2b94d0;
-    --job-7: #4a9c3c;
+    --page: #07120d;
+    --surface: #10201a;
+    --tint: #182d24;
+    --ink: #ecf6f0;
+    --muted: #a1b9ac;
+    --line: #233c31;
+    --axis: #436254;
+    --accent: #1b7d59;
+    --accent-soft: #1d4a38;
+    --link: #7fd8b0;
+    --chart: #2fa377;
+    --danger: #ff9a94;
+    --good: #7fd8b0;
+    --job-1: #1f9a6e;
+    --job-2: #c98a12;
+    --job-3: #5a86f0;
+    --job-4: #e0623a;
+    --job-5: #1b98ab;
+    --job-6: #e0558f;
+    --job-7: #739c2a;
     --job-8: #9a6af0;
-    --job-other: #7d86a8;
+    --job-other: #7c8f85;
   }
 }
 
@@ -71,10 +73,10 @@
 
 /* Màu thương hiệu: giữ nguyên ở cả nền sáng và nền tối. */
 @theme {
-  --color-lam: #2f4bf0;
-  --color-troi: #cfdffe;
-  --color-sen: #ff9ecb;
-  --color-muc: #0d1238;
+  --color-la: #0b4d3a;
+  --color-bacha: #cdebd9;
+  --color-nang: #ffcf5c;
+  --color-dem: #06261c;
 }
 
 @layer base {
@@ -91,15 +93,15 @@
     cursor: pointer;
   }
   ::selection {
-    background: #ff9ecb;
-    color: #0d1238;
+    background: #ffcf5c;
+    color: #06261c;
   }
   :focus-visible {
     outline: 2px solid var(--link);
     outline-offset: 2px;
   }
   dialog::backdrop {
-    background: rgb(9 12 27 / 0.55);
+    background: rgb(4 20 14 / 0.6);
   }
 }
 
@@ -131,7 +133,7 @@
     @apply bg-accent text-white hover:bg-accent/85;
   }
   .btn-danger {
-    @apply bg-[#c4183c] text-white hover:bg-[#a81232];
+    @apply bg-[#b8222f] text-white hover:bg-[#981a26];
   }
   .btn-icon {
     @apply inline-flex size-10 shrink-0 items-center justify-center rounded-xl text-muted transition-colors hover:bg-accent-soft hover:text-ink disabled:opacity-60;

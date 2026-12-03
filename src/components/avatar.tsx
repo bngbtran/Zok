@@ -4,7 +4,7 @@ export function Avatar({ name, className = "size-10 text-base" }: { name: string
   return (
     <span
       aria-hidden
-      className={`inline-flex shrink-0 items-center justify-center rounded-full bg-sen font-bold text-muc ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full bg-nang font-bold text-dem ${className}`}
     >
       {initial}
     </span>

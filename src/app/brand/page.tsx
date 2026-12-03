@@ -10,10 +10,10 @@ export const metadata: Metadata = {
 
 // Độ rộng mỗi ô tương ứng tỉ lệ dùng màu.
 const COLORS = [
-  { name: "Lam", hex: "#2F4BF0", use: "Màu chủ đạo: nút chính và lúc đang làm việc.", box: "bg-lam text-white sm:flex-[5]" },
-  { name: "Trời", hex: "#CFDFFE", use: "Nền các khối lớn, lúc đang nghỉ.", box: "bg-troi text-muc sm:flex-[4]" },
-  { name: "Sen", hex: "#FF9ECB", use: "Giờ ra và điểm nhấn. Dùng ít.", box: "bg-sen text-muc sm:flex-[3]" },
-  { name: "Mực", hex: "#0D1238", use: "Chữ và lựa chọn đang bật.", box: "bg-muc text-white sm:flex-[3]" },
+  { name: "Lá", hex: "#0B4D3A", use: "Màu chủ đạo: nút chính và lúc đang làm việc.", box: "bg-la text-white sm:flex-[5]" },
+  { name: "Bạc hà", hex: "#CDEBD9", use: "Nền các khối lớn, lúc đang nghỉ.", box: "bg-bacha text-dem sm:flex-[4]" },
+  { name: "Nắng", hex: "#FFCF5C", use: "Giờ ra và điểm nhấn. Dùng ít.", box: "bg-nang text-dem sm:flex-[3]" },
+  { name: "Đêm", hex: "#06261C", use: "Chữ và lựa chọn đang bật.", box: "bg-dem text-white sm:flex-[3]" },
 ];
 
 const JOB_COLORS = [1, 2, 3, 4, 5, 6, 7, 8];
@@ -21,9 +21,9 @@ const JOB_COLORS = [1, 2, 3, 4, 5, 6, 7, 8];
 const LOGO_RULES = [
   "Chừa khoảng trống quanh logo ít nhất bằng một phần tư chiều cao của nó.",
   "Không dùng biểu tượng nhỏ hơn 16 px.",
-  "Vạch màu sen luôn nằm dưới.",
+  "Vạch màu nắng luôn nằm dưới.",
   "Không xoay, kéo méo, đổ bóng hay thêm viền.",
-  "Trên nền lam, bỏ ô nền và đặt thẳng chữ Z lên.",
+  "Trên nền lá, bỏ ô nền và đặt thẳng chữ Z lên.",
   "Khi chỉ in được một màu, dùng bản đơn sắc.",
 ];
 
@@ -48,18 +48,18 @@ export default function BrandPage() {
       <header className="grid items-end gap-x-12 gap-y-5 pt-8 pb-10 sm:pt-14 lg:grid-cols-[3fr_2fr]">
         <h1 className="text-[clamp(2rem,8.5vw,4rem)] leading-[1.12]">Thương hiệu Zok</h1>
         <p className="text-lg text-muted">
-          Bảng màu là một hồ sen lúc sáng sớm: nước lam, trời nhạt và một chấm hồng của hoa.
+          Bảng màu là một khu vườn lúc sáng sớm: lá xanh đậm, bạc hà nhạt và một vệt nắng vàng.
         </p>
       </header>
       <div className="grid gap-4 md:grid-cols-[3fr_2fr]">
-        <div className="flex min-h-72 items-center justify-center rounded-3xl bg-lam md:min-h-96">
+        <div className="flex min-h-72 items-center justify-center rounded-3xl bg-la md:min-h-96">
           <LogoMark bare className="size-40 md:size-52" />
         </div>
         <div className="grid gap-4">
-          <div className="flex min-h-36 items-center justify-center rounded-3xl bg-troi text-muc">
+          <div className="flex min-h-36 items-center justify-center rounded-3xl bg-bacha text-dem">
             <Logo className="text-5xl" />
           </div>
-          <div className="flex min-h-36 items-center justify-center rounded-3xl bg-muc text-white">
+          <div className="flex min-h-36 items-center justify-center rounded-3xl bg-dem text-white">
             <Logo className="text-5xl" />
           </div>
         </div>
@@ -69,7 +69,7 @@ export default function BrandPage() {
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
           <div className="space-y-6">
             <p className="max-w-prose text-lg leading-relaxed">
-              Biểu tượng là chữ Z. Vạch trên là giờ vào, vạch dưới màu sen là giờ ra, nét chéo nối hai vạch là khoảng
+              Biểu tượng là chữ Z. Vạch trên là giờ vào, vạch dưới màu nắng là giờ ra, nét chéo nối hai vạch là khoảng
               thời gian bạn đã làm.
             </p>
             <div className="flex flex-wrap gap-3">
