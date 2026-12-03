@@ -1,6 +1,7 @@
 const PATHS = {
   clock: "M12 7v5l3.5 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
   briefcase: "M4 8h16v11H4zM9 8V5h6v3M4 13h16",
+  calendar: "M4 6h16v14H4zM4 10.5h16M8 3.5V6M16 3.5V6",
   list: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01",
   chart: "M5 20v-7M12 20V4M19 20v-10",
   user: "M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4.5 20c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5",

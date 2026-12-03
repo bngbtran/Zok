@@ -1,5 +1,7 @@
+import Form from "next/form";
 import Link from "next/link";
 import { addDays, startOfMonth, today } from "@/lib/format";
+import { DateInput } from "./date-input";
 
 type Props = {
   path: string;
@@ -18,7 +20,7 @@ export function RangeFilter({ path, range, jobs, jobId }: Props) {
   return (
     <div className="card flex flex-wrap items-end justify-between gap-4 sm:py-5">
       {/* key: để ô nhập cập nhật theo URL khi bấm các nút chọn nhanh */}
-      <form
+      <Form
         key={`${range.from}${range.to}${jobId}`}
         action={path}
         className="grid w-full grid-cols-2 items-end gap-3 sm:flex sm:w-auto sm:flex-wrap"
@@ -36,16 +38,10 @@ export function RangeFilter({ path, range, jobs, jobId }: Props) {
             </select>
           </label>
         )}
-        <label className="field min-w-0">
-          <span className="text-muted">Từ ngày</span>
-          <input className="input max-sm:px-2.5" type="date" name="from" defaultValue={range.from} required />
-        </label>
-        <label className="field min-w-0">
-          <span className="text-muted">Đến ngày</span>
-          <input className="input max-sm:px-2.5" type="date" name="to" defaultValue={range.to} required />
-        </label>
+        <DateInput name="from" label="Từ ngày" defaultValue={range.from} />
+        <DateInput name="to" label="Đến ngày" defaultValue={range.to} />
         <button className="btn max-sm:col-span-2">Lọc</button>
-      </form>
+      </Form>
       <div className="flex gap-2 max-sm:w-full">
         {presets.map(([label, from]) => {
           const active = range.from === from && range.to === now;

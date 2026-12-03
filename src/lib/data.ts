@@ -64,11 +64,16 @@ export async function getEntries(userId: string, range: Range, jobId: string | n
   return { entries, count: counted.count ?? 0, page: current, pageCount };
 }
 
-/** Số phút từ đầu tháng đến nay của từng công việc. */
-export async function getMonthMinutes(userId: string): Promise<Record<string, number>> {
-  const to = today();
-  const totals = await getJobTotals({ from: startOfMonth(to), to }, userId);
+/** Số phút của từng công việc trong khoảng ngày, chỉ tính lượt đã xong. */
+export async function getJobMinutes(userId: string, range: Range): Promise<Record<string, number>> {
+  const totals = await getJobTotals(range, userId);
   return Object.fromEntries(totals.map((job) => [job.job_id, job.total_minutes]));
+}
+
+/** Số phút từ đầu tháng đến nay của từng công việc. */
+export function getMonthMinutes(userId: string) {
+  const to = today();
+  return getJobMinutes(userId, { from: startOfMonth(to), to });
 }
 
 /** userId null = tất cả mọi người (chỉ admin xem được). */
