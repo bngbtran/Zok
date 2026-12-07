@@ -64,18 +64,19 @@ export async function getEntries(userId: string, range: Range, jobId: string | n
     if (jobId) query = query.eq("job_id", jobId);
     return query;
   };
-  // Đếm trước để số trang vượt quá giới hạn (URL cũ) không gây lỗi.
-  const counted = await filtered("id", true);
-  if (counted.error) throw new Error(counted.error.message);
-  const pageCount = Math.max(1, Math.ceil((counted.count ?? 0) / PAGE_SIZE));
-  const current = Math.min(page, pageCount);
-  const offset = (current - 1) * PAGE_SIZE;
-  const entries = unwrap<EntryWithJob[]>(
-    await filtered("*, jobs(name)", false)
+  const pageOf = (current: number) => {
+    const offset = (current - 1) * PAGE_SIZE;
+    return filtered("*, jobs(name)", false)
       .order("check_in", { ascending: false })
       .order("id")
-      .range(offset, offset + PAGE_SIZE - 1),
-  );
+      .range(offset, offset + PAGE_SIZE - 1);
+  };
+  // Đếm và lấy trang chạy song song. Chỉ khi số trang vượt quá giới hạn (URL cũ) mới lấy lại trang cuối.
+  const [counted, requested] = await Promise.all([filtered("id", true), pageOf(Math.max(1, page))]);
+  if (counted.error) throw new Error(counted.error.message);
+  const pageCount = Math.max(1, Math.ceil((counted.count ?? 0) / PAGE_SIZE));
+  const current = Math.min(Math.max(1, page), pageCount);
+  const entries = unwrap<EntryWithJob[]>(current === page ? requested : await pageOf(current));
   return { entries, count: counted.count ?? 0, page: current, pageCount };
 }
 

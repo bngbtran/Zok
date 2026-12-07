@@ -7,6 +7,8 @@ const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin", "vietna
 export const metadata: Metadata = {
   title: { default: "Zok – Chấm công theo giờ", template: "%s – Zok" },
   description: "Chấm công theo giờ cho nhiều công việc",
+  // Tên hiện dưới icon khi thêm vào Màn hình chính trên iPhone.
+  appleWebApp: { title: "Zok", capable: true, statusBarStyle: "default" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
