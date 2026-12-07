@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useActionState, useOptimistic, useState } from "react";
 import { checkIn, checkOut } from "@/app/actions";
 import { dayOf, formatDate, formatMinutes } from "@/lib/format";
 import type { EntryWithJob, FormState, Range } from "@/lib/types";
@@ -26,13 +26,30 @@ type Props = {
   serverNow: number;
 };
 
-export function PunchClock({ open, jobs, defaultJob, range, minutes, serverNow }: Props) {
+export function PunchClock({ open: savedOpen, jobs, defaultJob, range, minutes, serverNow }: Props) {
   const router = useRouter();
   const [picked, setPicked] = useState<string | null>(null);
-  const [state, action, pending] = useActionState(
-    (prev: FormState, form: FormData) => (form.has("job_id") ? checkIn(prev, form) : checkOut()),
-    {},
-  );
+  // Đổi giao diện ngay khi bấm, không chờ server. Nếu lưu lỗi, React tự trả về trạng thái cũ và hiện thông báo.
+  const [open, setOpen] = useOptimistic(savedOpen);
+  const [state, action, pending] = useActionState((prev: FormState, form: FormData) => {
+    const jobId = form.get("job_id");
+    if (jobId === null) {
+      setOpen(null);
+      return checkOut();
+    }
+    const job = jobs.find((item) => item.id === jobId);
+    if (job) {
+      setOpen({
+        id: "optimistic",
+        job_id: job.id,
+        check_in: new Date().toISOString(),
+        check_out: null,
+        total_minutes: null,
+        jobs: { name: job.name },
+      });
+    }
+    return checkIn(prev, form);
+  }, {});
 
   if (open) {
     return (
@@ -66,7 +83,10 @@ export function PunchClock({ open, jobs, defaultJob, range, minutes, serverNow }
     setPicked(id);
     const query = new URLSearchParams(window.location.search);
     query.set("job", id);
-    router.replace(`/?${query}`, { scroll: false });
+    // Chỉ "Từ trước đến nay" cần server tính lại ngày bắt đầu theo công việc. Các khoảng khác đã có sẵn số liệu
+    // của mọi công việc, nên chỉ đổi URL tại chỗ để không phải tải lại trang.
+    if (range.all) router.replace(`/?${query}`, { scroll: false });
+    else window.history.replaceState(null, "", `/?${query}`);
   };
   return (
     // Dùng onSubmit vì với action={}, React đưa ô chọn về mặc định sau khi gửi form.

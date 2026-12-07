@@ -30,5 +30,8 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api/|_next/static|_next/image|.*\\.svg$).*)"],
+  // Bỏ qua file tĩnh và icon: Safari tải apple-icon không kèm phiên đăng nhập, nếu bị chuyển sang /login thì iPhone không có icon.
+  matcher: [
+    "/((?!api/|_next/static|_next/image|favicon\\.ico|icon|apple-icon|manifest\\.webmanifest|.*\\.(?:svg|png|jpg|jpeg|webp|ico)$).*)",
+  ],
 };
